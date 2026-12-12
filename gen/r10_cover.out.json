@@ -1,0 +1,818 @@
+[
+ {
+  "c": "Segment(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Ray(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Vector(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Line(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Polyline(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Polygon(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Polygon(A,B,5)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 9,
+  "hits": 9,
+  "lines": 40
+ },
+ {
+  "c": "Circle(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Circle(A,2)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Circle(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Midpoint(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 35
+ },
+ {
+  "c": "Center(Circle(A,B,C))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 36
+ },
+ {
+  "c": "PerpendicularLine(C,Line(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "PerpendicularBisector(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "AngleBisector(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Line(C,Line(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Tangent(C,Circle(A,1))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 8,
+  "hits": 8,
+  "lines": 40
+ },
+ {
+  "c": "Polar(C,Circle(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Semicircle(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "CircularArc(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "CircumcircularArc(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "CircularSector(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "CircumcircularSector(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Ellipse(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "Hyperbola(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Parabola(C,Line(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Angle(A,B,C)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 35
+ },
+ {
+  "c": "Distance(A,B)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 34
+ },
+ {
+  "c": "Area(Polygon(A,B,C))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Slope(Line(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 6,
+  "lines": 35
+ },
+ {
+  "c": "Reflect(C,Line(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 36
+ },
+ {
+  "c": "Reflect(C,A)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 35
+ },
+ {
+  "c": "Rotate(C,60°,A)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 35
+ },
+ {
+  "c": "Dilate(C,2,A)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 35
+ },
+ {
+  "c": "Translate(C,Vector(A,B))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 36
+ },
+ {
+  "c": "Roots(f,-3,3)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 9,
+  "hits": 9,
+  "lines": 45
+ },
+ {
+  "c": "Extremum(g,-3,3)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 8,
+  "hits": 8,
+  "lines": 43
+ },
+ {
+  "c": "Slider(0,5,0.1)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 33
+ },
+ {
+  "c": "u(x)=sin(x)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 42
+ },
+ {
+  "c": "v(x)=x^2-2",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 38
+ },
+ {
+  "c": "w(x)=1/x",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 39
+ },
+ {
+  "c": "q(x)=abs(x)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 34
+ },
+ {
+  "c": "r(x)=sqrt(x+3)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 36
+ },
+ {
+  "c": "t(x)=ln(x)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 36
+ },
+ {
+  "c": "s(x)=tan(x)",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 51
+ },
+ {
+  "c": "e(x)=exp(x)/3",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 36
+ },
+ {
+  "c": "d(x)=x^3-3x",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 39
+ },
+ {
+  "c": "a(x)=sin(x)/x",
+  "axes": 0,
+  "ok": true,
+  "nodes": 6,
+  "hits": 6,
+  "lines": 39
+ },
+ {
+  "c": "Intersect(Line(A,B),Line(B,C))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 7,
+  "hits": 7,
+  "lines": 37
+ },
+ {
+  "c": "Intersect(Circle(A,B),Line(B,C))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 8,
+  "hits": 8,
+  "lines": 39
+ },
+ {
+  "c": "Conic(A,B,C,(0,0),(1,1))",
+  "axes": 0,
+  "ok": true,
+  "nodes": 8,
+  "hits": 8,
+  "lines": 39
+ },
+ {
+  "c": "Segment(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Ray(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Vector(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Line(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Polyline(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Polygon(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Polygon(A,B,5)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 19,
+  "hits": 9,
+  "lines": 58
+ },
+ {
+  "c": "Circle(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 18,
+  "hits": 6,
+  "lines": 54
+ },
+ {
+  "c": "Circle(A,2)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Circle(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Midpoint(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 53
+ },
+ {
+  "c": "Center(Circle(A,B,C))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 54
+ },
+ {
+  "c": "PerpendicularLine(C,Line(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "PerpendicularBisector(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "AngleBisector(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Line(C,Line(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Tangent(C,Circle(A,1))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 20,
+  "hits": 8,
+  "lines": 60
+ },
+ {
+  "c": "Polar(C,Circle(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 18,
+  "hits": 6,
+  "lines": 55
+ },
+ {
+  "c": "Semicircle(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "CircularArc(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 18,
+  "hits": 6,
+  "lines": 54
+ },
+ {
+  "c": "CircumcircularArc(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "CircularSector(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 18,
+  "hits": 6,
+  "lines": 54
+ },
+ {
+  "c": "CircumcircularSector(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Ellipse(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "Hyperbola(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Parabola(C,Line(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Angle(A,B,C)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 53
+ },
+ {
+  "c": "Distance(A,B)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 52
+ },
+ {
+  "c": "Area(Polygon(A,B,C))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Slope(Line(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 53
+ },
+ {
+  "c": "Reflect(C,Line(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 15,
+  "hits": 7,
+  "lines": 51
+ },
+ {
+  "c": "Reflect(C,A)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 7,
+  "lines": 52
+ },
+ {
+  "c": "Rotate(C,60°,A)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 53
+ },
+ {
+  "c": "Dilate(C,2,A)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 7,
+  "lines": 52
+ },
+ {
+  "c": "Translate(C,Vector(A,B))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 14,
+  "hits": 7,
+  "lines": 51
+ },
+ {
+  "c": "Roots(f,-3,3)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 21,
+  "hits": 9,
+  "lines": 65
+ },
+ {
+  "c": "Extremum(g,-3,3)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 21,
+  "hits": 8,
+  "lines": 64
+ },
+ {
+  "c": "Slider(0,5,0.1)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 51
+ },
+ {
+  "c": "u(x)=sin(x)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 61
+ },
+ {
+  "c": "v(x)=x^2-2",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 57
+ },
+ {
+  "c": "w(x)=1/x",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 57
+ },
+ {
+  "c": "q(x)=abs(x)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "r(x)=sqrt(x+3)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 14,
+  "hits": 6,
+  "lines": 52
+ },
+ {
+  "c": "t(x)=ln(x)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 6,
+  "lines": 55
+ },
+ {
+  "c": "s(x)=tan(x)",
+  "axes": 1,
+  "ok": true,
+  "nodes": 13,
+  "hits": 6,
+  "lines": 66
+ },
+ {
+  "c": "e(x)=exp(x)/3",
+  "axes": 1,
+  "ok": true,
+  "nodes": 16,
+  "hits": 6,
+  "lines": 54
+ },
+ {
+  "c": "d(x)=x^3-3x",
+  "axes": 1,
+  "ok": true,
+  "nodes": 19,
+  "hits": 6,
+  "lines": 60
+ },
+ {
+  "c": "a(x)=sin(x)/x",
+  "axes": 1,
+  "ok": true,
+  "nodes": 13,
+  "hits": 6,
+  "lines": 54
+ },
+ {
+  "c": "Intersect(Line(A,B),Line(B,C))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 17,
+  "hits": 7,
+  "lines": 55
+ },
+ {
+  "c": "Intersect(Circle(A,B),Line(B,C))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 25,
+  "hits": 8,
+  "lines": 64
+ },
+ {
+  "c": "Conic(A,B,C,(0,0),(1,1))",
+  "axes": 1,
+  "ok": true,
+  "nodes": 18,
+  "hits": 8,
+  "lines": 57
+ }
+]

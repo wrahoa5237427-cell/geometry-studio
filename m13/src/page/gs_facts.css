@@ -1,0 +1,69 @@
+/* gs_facts.css — hộp "Soi fact" (dùng biến màu của Geometry Studio nên tự đổi theo giao diện sáng/tối).
+   v14.4: theo quy tắc giao diện của bản chính — không pill, không viền một cạnh ≥ 2px, chữ ≥ 14px (var(--t-1)), tab dùng .tzseg như hộp Xuất TikZ. */
+#gsf{width:min(780px,96vw);max-height:92vh;flex-direction:column}
+#gsf[open]{display:flex}
+#gsf::backdrop{background:var(--scrim)}
+.gsf-h{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5);border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.gsf-h h2{margin:0;font:700 var(--t-3)/1.2 var(--f-ui);flex:none}
+.gsf-h .ghost{margin-left:auto}
+.gsf-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--s2);border-radius:var(--r);border:1px solid var(--line-2);font-size:var(--t-1);color:var(--mu);background:var(--paper);flex:none}
+.gsf-chip[data-st=on]{border-color:var(--ok);color:var(--ok)}
+.gsf-chip[data-st=err]{border-color:var(--danger);color:var(--danger)}
+.gsf-tabbar{display:flex;padding:var(--s3) var(--s5);border-bottom:1px solid var(--line);background:var(--panel);flex:none;overflow-x:auto}
+.gsf-tabbar .tzseg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gsf-b{padding:var(--s4) var(--s5) var(--s5);overflow:auto;flex:1;min-height:240px}
+.gsf-b section[hidden]{display:none}
+.gsf-mu{color:var(--mu);font-size:var(--t-1);line-height:1.5;margin:0 0 var(--s3)}
+.gsf-lb{display:block;font-weight:600;margin:var(--s2) 0 4px}
+.gsf-row{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin:var(--s2) 0}
+.gsf-fld{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--t-1);color:var(--text)}
+.gsf-fld input{min-width:0}
+.gsf-fld input[type=number]{width:72px}
+.gsf-grow{flex:1 1 220px}
+.gsf-grow input{flex:1;min-width:0}
+.gsf-chk{display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer;font-size:var(--t-1)}
+.gsf-chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+#gsf textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:90px;padding:var(--s2) var(--s3);border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);color:var(--text);font:400 var(--t-1)/1.5 var(--f-mono)}
+#gsf textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gsf-st{min-height:1.4em;margin:var(--s2) 0;font-size:var(--t-1);color:var(--mu);line-height:1.45}
+.gsf-st[data-k=run]{color:var(--accent)}
+.gsf-st[data-k=ok]{color:var(--ok)}
+.gsf-st[data-k=warn]{color:var(--warn)}
+.gsf-st[data-k=err]{color:var(--danger)}
+.gsf-pre{margin:0;padding:var(--s3);max-height:46vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text);font-family:inherit;font-size:var(--t-1);line-height:1.6}
+.gsf-pre:empty{display:none}
+.gsf-pre:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* thẻ kết quả từng khẳng định: viền đủ bốn cạnh 1px đổi màu theo kết luận (chữ kết luận nằm ở nhãn .gsf-v) */
+.gsf-cards{display:grid;gap:var(--s2)}
+.gsf-card{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--paper);line-height:1.45}
+.gsf-card.ok{border-color:var(--ok)}
+.gsf-card.bad{border-color:var(--danger)}
+.gsf-card.warn{border-color:var(--warn)}
+.gsf-c1{display:flex;gap:var(--s2);align-items:baseline;flex-wrap:wrap}
+.gsf-c1 code{font:400 var(--t-1)/1.4 var(--f-mono);overflow-wrap:anywhere}
+.gsf-v{flex:none;font-size:var(--t-1);font-weight:700;padding:0 var(--s2);border-radius:var(--r);border:1px solid var(--line-2);color:var(--mu)}
+.gsf-card.ok .gsf-v{color:var(--ok);border-color:var(--ok)}
+.gsf-card.bad .gsf-v{color:var(--danger);border-color:var(--danger)}
+.gsf-card.warn .gsf-v{color:var(--warn);border-color:var(--warn)}
+.gsf-src,.gsf-gn{color:var(--mu);font-size:var(--t-1);margin-top:2px}
+.gsf-ex{margin-top:3px;font-size:var(--t-1)}
+.gsf-sg{margin-top:3px;font-size:var(--t-1);color:var(--accent)}
+.gsf-chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s2)}
+.gsf-chips:empty{display:none}
+.gsf-k{font-size:var(--t-1);font-weight:700;padding:2px var(--s2);border-radius:var(--r);border:1px solid var(--line-2);color:var(--mu);background:var(--paper)}
+.gsf-k.ok{color:var(--ok);border-color:var(--ok)}
+.gsf-k.bad{color:var(--danger);border-color:var(--danger)}
+.gsf-k.warn{color:var(--warn);border-color:var(--warn)}
+/* bảng cú pháp */
+.gsf-syn{margin:var(--s3) 0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.gsf-syn>summary{cursor:pointer;padding:var(--s2) var(--s3);font-weight:600;min-height:36px;display:flex;align-items:center}
+.gsf-syn[open]>summary{border-bottom:1px solid var(--line)}
+.gsf-syn>div{padding:var(--s2) var(--s3);max-height:36vh;overflow:auto}
+.gsf-tbl{width:100%;border-collapse:collapse;font-size:var(--t-1);line-height:1.45}
+.gsf-tbl td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.gsf-tbl td:first-child{white-space:nowrap}
+.gsf-tbl code{font:400 var(--t-1)/1.45 var(--f-mono)}
+.gsf-sg-h th{text-align:left;padding:8px 0 3px;font-size:var(--t-1);color:var(--accent)}
+@media (max-width:560px){.gsf-b{padding:var(--s3)}.gsf-h{padding:var(--s3)}.gsf-tabbar{padding:var(--s2) var(--s3)}.gsf-tabbar .tzseg{width:100%}.gsf-tabbar .tzseg button{flex:1 1 auto;padding:0 var(--s2);white-space:nowrap}.gsf-tbl td:first-child{white-space:normal}}
+.embed .gsf-btn,.embed #gsf{display:none!important}
+@media print{#gsf,.gsf-btn{display:none!important}}

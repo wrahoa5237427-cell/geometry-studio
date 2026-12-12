@@ -1,0 +1,32 @@
+const { chromium } = require('playwright');
+const S = process.argv[2];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  await ctx.route(/fonts\.googleapis\.com/, r => r.fulfill({ contentType: 'text/css', body: '' })); await ctx.route(/fonts\.gstatic\.com/, r => r.abort());
+  const p = await ctx.newPage();
+  p.on('console', m => console.log('  [page]', m.text()));
+  await p.goto('file://' + S + '/build/geometry-studio-dist/index.html'); await sleep(800);
+  await p.evaluate(() => {
+    cv.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const snap = () => [...document.querySelectorAll('body > *, #plane > *, #stage, #cmd, #toolbar, aside, footer, #top, #hint, main')].map(el => (el.tagName + '#' + el.id + '.' + (el.getAttribute('class') || '')).slice(0, 40) + ' ' + Math.round(el.getBoundingClientRect().top) + '/' + Math.round(el.getBoundingClientRect().height));
+    const chain = () => { const out = []; let el = cv; while (el && el !== document.documentElement) { const cs = getComputedStyle(el); out.push(el.tagName + '#' + el.id + '.' + (el.getAttribute('class') || '') + ' st=' + el.scrollTop + ' ch=' + el.clientHeight + ' sh=' + el.scrollHeight + ' ov=' + cs.overflowY + ' pos=' + cs.position); el = el.parentElement; } return out; };
+    const kids = () => [...document.querySelector('#stage').children].map(el => (el.tagName + '#' + el.id + '.' + (el.getAttribute('class') || '')).slice(0, 30) + ' top=' + Math.round(el.getBoundingClientRect().top) + ' h=' + Math.round(el.getBoundingClientRect().height) + ' pos=' + getComputedStyle(el).position);
+    cv.addEventListener('pointerdown', () => console.log('KIDS cap', JSON.stringify(kids())), true);
+    cv.addEventListener('pointerdown', () => console.log('KIDS bub', JSON.stringify(kids())), false);
+    cv.addEventListener('pointerdown', () => console.log('CHAIN cap', JSON.stringify(chain())), true);
+    cv.addEventListener('pointerdown', () => console.log('CHAIN bub', JSON.stringify(chain())), false);
+    let last = null;
+    const log = (tag) => e => { const sn = snap(); if (last) { const d = sn.map((x, i) => x !== last[i] ? last[i] + '  ->  ' + x : null).filter(Boolean); console.log(tag, 'CHANGED', JSON.stringify(d)); } last = sn; const r = cv.getBoundingClientRect(); const h = hit(e); console.log(tag, 'client', e.clientX, e.clientY, 'rect', Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height), 'view', JSON.stringify(G.view), 'hit', h && h.n, 'sy', scrollY); };
+    cv.addEventListener('pointerdown', log('cap'), true);
+    cv.addEventListener('pointerdown', log('bub'), false);
+  });
+  await sleep(500);
+  const pos = await p.evaluate(() => { const o = byId(1), r = cv.getBoundingClientRect(), v = G.view; return [r.left + v.ox + o.v[0] * v.s, r.top + v.oy - o.v[1] * v.s]; });
+  console.log('pos', pos);
+  await p.mouse.move(pos[0], pos[1]); await sleep(50);
+  await p.mouse.down({ button: 'right' }); await sleep(100);
+  await p.mouse.up({ button: 'right' });
+  await b.close();
+})();

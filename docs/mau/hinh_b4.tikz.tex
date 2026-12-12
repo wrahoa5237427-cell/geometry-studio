@@ -1,0 +1,43 @@
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5207cm, y=0.5207cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (5,0);
+  \coordinate (B) at (1.8,2.4);
+  \coordinate (C) at (1.8,-2.4);
+  \coordinate (H) at (1.8,0);
+  \begin{scope}
+    \clip (-4.12,-4.12) rectangle (6.12,4.12);
+    \draw[gs-de] (O) circle (3);
+    \draw[gs-de] (A) -- (B);
+    \draw[gs-de] (A) -- (C);
+    \draw[gs-de] (B) -- (C);
+    \draw[gs-de] (O) -- (A);
+    \draw[gs-them] (O) -- (B);
+    \draw[gs-them] (O) -- (C);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1515,0.5725) {$O$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (5.4877,0.4696) {$A$};
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.2877,2.8819) {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.3634,-2.7241) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.3055,0.4967) {$H$};
+  \draw[color=gsInk, line width=0.4pt] (1.4774,1.9698) -- (1.9075,1.6472) -- (2.2302,2.0774);
+  \draw[color=gsInk, line width=0.4pt] (2.2302,-2.0774) -- (1.9075,-1.6472) -- (1.4774,-1.9698);
+\end{tikzpicture}

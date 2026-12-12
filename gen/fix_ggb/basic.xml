@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="utf-8"?>
+<geogebra format="5.0" version="5.0.800.0" app="classic" platform="d" id="fixture" xsi:noNamespaceSchemaLocation="http://www.geogebra.org/ggb.xsd" xmlns="" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<euclidianView>
+	<viewNumber viewNo="1"/>
+	<size width="800" height="600"/>
+	<coordSystem xZero="215" yZero="315" scale="50" yscale="50"/>
+	<evSettings axes="true" grid="false" gridIsBold="false" pointCapturing="3" rightAngleStyle="2" checkboxSize="26" gridType="3"/>
+</euclidianView>
+<kernel>
+	<decimals val="2"/>
+	<angleUnit val="degree"/>
+</kernel>
+<construction title="Mẫu" author="" date="">
+<element type="point" label="A">
+	<show object="true" label="true"/>
+	<objColor r="77" g="77" b="255" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="0.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<element type="point" label="B">
+	<show object="true" label="true"/>
+	<objColor r="255" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="3"/>
+	<caption val="Bê"/>
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="4.0" y="0.0" z="1.0"/>
+	<pointSize val="7"/>
+	<pointStyle val="0"/>
+</element>
+<element type="point" label="C">
+	<show object="true" label="false"/>
+	<objColor r="77" g="77" b="255" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Segment">
+	<input a0="A" a1="B"/>
+	<output a0="f"/>
+</command>
+<element type="segment" label="f">
+	<show object="true" label="true"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Polygon">
+	<input a0="A" a1="B" a2="C"/>
+	<output a0="t1" a1="a" a2="b" a3="c"/>
+</command>
+<element type="polygon" label="t1">
+	<show object="true" label="false"/>
+	<objColor r="153" g="51" b="0" alpha="0.25"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<element type="segment" label="a">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<element type="segment" label="b">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<element type="segment" label="c">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Midpoint">
+	<input a0="A" a1="B"/>
+	<output a0="D"/>
+</command>
+<element type="point" label="D">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Midpoint">
+	<input a0="b"/>
+	<output a0="M_2"/>
+</command>
+<element type="point" label="M_2">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.5" y="1.5" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="LineBisector">
+	<input a0="A" a1="B"/>
+	<output a0="i"/>
+</command>
+<element type="line" label="i">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="10" typeHidden="1"/>
+	</element>
+<command name="OrthogonalLine">
+	<input a0="C" a1="f"/>
+	<output a0="j"/>
+</command>
+<element type="line" label="j">
+	<show object="true" label="false"/>
+	<objColor r="204" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="7" type="0" typeHidden="1"/>
+	</element>
+<command name="Line">
+	<input a0="C" a1="f"/>
+	<output a0="k"/>
+</command>
+<element type="line" label="k">
+	<show object="false" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Circle">
+	<input a0="D" a1="C"/>
+	<output a0="c_1"/>
+</command>
+<element type="conic" label="c_1">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="255" alpha="0.1"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Circle">
+	<input a0="A" a1="2"/>
+	<output a0="c_2"/>
+</command>
+<element type="conic" label="c_2">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="8" type="10" typeHidden="1"/>
+	</element>
+<command name="Circle">
+	<input a0="A" a1="B" a2="C"/>
+	<output a0="c_3"/>
+</command>
+<element type="conic" label="c_3">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Intersect">
+	<input a0="i" a1="c_1"/>
+	<output a0="E" a1="F"/>
+</command>
+<element type="point" label="E">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="-3.1622776601683795" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<element type="point" label="F">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="3.1622776601683795" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Intersect">
+	<input a0="j" a1="f"/>
+	<output a0="G"/>
+</command>
+<element type="point" label="G">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Intersect">
+	<input a0="c_1" a1="c_3" a2="2"/>
+	<output a0="H"/>
+</command>
+<element type="point" label="H">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="3.0" y="3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Intersect">
+	<input a0="c_1" a1="c_3" a2="1"/>
+	<output a0="H_1"/>
+</command>
+<element type="point" label="H_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="AngularBisector">
+	<input a0="A" a1="B" a2="C"/>
+	<output a0="l"/>
+</command>
+<element type="line" label="l">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Intersect">
+	<input a0="l" a1="j"/>
+	<output a0="K"/>
+</command>
+<element type="point" label="K">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="1.2426406871192854" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Angle">
+	<input a0="C" a1="B" a2="A"/>
+	<output a0="alpha"/>
+</command>
+<element type="angle" label="alpha">
+	<value val="0.7853981633974483" random="false"/>
+	<show object="true" label="true"/>
+	<objColor r="0" g="100" b="0" alpha="0.1"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	<angleStyle val="0"/>
+	<arcSize val="30"/>
+</element>
+<command name="Angle">
+	<input a0="A" a1="B" a2="C"/>
+	<output a0="beta"/>
+</command>
+<element type="angle" label="beta">
+	<value val="5.497787143782138" random="false"/>
+	<show object="true" label="true"/>
+	<objColor r="0" g="100" b="0" alpha="0.1"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	<angleStyle val="1"/>
+	<arcSize val="30"/>
+</element>
+<command name="Angle">
+	<input a0="A" a1="C" a2="B"/>
+	<output a0="gamma"/>
+</command>
+<element type="angle" label="gamma">
+	<value val="1.1071487177940904" random="false"/>
+	<show object="true" label="true"/>
+	<objColor r="0" g="100" b="0" alpha="0.1"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	<angleStyle val="0"/>
+	<arcSize val="30"/>
+</element>
+<command name="Rotate">
+	<input a0="C" a1="60°" a2="A"/>
+	<output a0="C'"/>
+</command>
+<element type="point" label="C'">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="-2.098076211353316" y="2.3660254037844393" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Rotate">
+	<input a0="C" a1="1.0471975511965976" a2="A"/>
+	<output a0="R_2"/>
+</command>
+<element type="point" label="R_2">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="-2.098076211353316" y="2.3660254037844393" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Vector">
+	<input a0="A" a1="B"/>
+	<output a0="u"/>
+</command>
+<element type="vector" label="u">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Translate">
+	<input a0="C" a1="u"/>
+	<output a0="T_1"/>
+</command>
+<element type="point" label="T_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="5.0" y="3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Mirror">
+	<input a0="C" a1="f"/>
+	<output a0="M_3"/>
+</command>
+<element type="point" label="M_3">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="-3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Mirror">
+	<input a0="C" a1="D"/>
+	<output a0="M_4"/>
+</command>
+<element type="point" label="M_4">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="3.0" y="-3.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Dilate">
+	<input a0="C" a1="2" a2="A"/>
+	<output a0="S_1"/>
+</command>
+<element type="point" label="S_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="6.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="TriangleCenter">
+	<input a0="A" a1="B" a2="C" a3="3"/>
+	<output a0="O_1"/>
+</command>
+<element type="point" label="O_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="1.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="TriangleCenter">
+	<input a0="A" a1="B" a2="C" a3="4"/>
+	<output a0="H_2"/>
+</command>
+<element type="point" label="H_2">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="1.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="TriangleCenter">
+	<input a0="A" a1="B" a2="C" a3="2"/>
+	<output a0="G_1"/>
+</command>
+<element type="point" label="G_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.6666666666666667" y="1.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="TriangleCenter">
+	<input a0="A" a1="B" a2="C" a3="1"/>
+	<output a0="I_1"/>
+</command>
+<element type="point" label="I_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.4598184865245474" y="1.0521776337709476" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Center">
+	<input a0="c_1"/>
+	<output a0="Z_1"/>
+</command>
+<element type="point" label="Z_1">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Point">
+	<input a0="f"/>
+	<output a0="P_1"/>
+</command>
+<element type="point" label="P_1">
+	<show object="true" label="true"/>
+	<objColor r="255" g="128" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.2" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Point">
+	<input a0="c_3"/>
+	<output a0="P_2"/>
+</command>
+<element type="point" label="P_2">
+	<show object="true" label="true"/>
+	<objColor r="77" g="77" b="255" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.611710870567783" y="3.2020970805041205" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<element type="numeric" label="s">
+	<value val="1.5"/>
+	<slider min="0" max="5" width="200" x="20" y="50" fixed="true" horizontal="true" showAlgebra="true"/>
+	<show object="true" label="true"/>
+</element>
+<command name="Circle">
+	<input a0="B" a1="s"/>
+	<output a0="c_4"/>
+</command>
+<element type="conic" label="c_4">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="ClosestPoint">
+	<input a0="f" a1="C"/>
+	<output a0="N"/>
+</command>
+<element type="point" label="N">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="1.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Midpoint">
+	<input a0="N" a1="B"/>
+	<output a0="M_5"/>
+</command>
+<element type="point" label="M_5">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="2.5" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<command name="Distance">
+	<input a0="A" a1="B"/>
+	<output a0="d_1"/>
+</command>
+<element type="numeric" label="d_1">
+	<value val="4"/>
+	<show object="false" label="false"/>
+</element>
+<element type="text" label="text1">
+	<show object="true" label="false"/>
+	<startPoint x="1" y="5" z="1"/>
+</element>
+<expression label="q" exp="q(x) = x^2"/>
+<element type="function" label="q">
+	<show object="true" label="false"/>
+</element>
+<command name="Intersect">
+	<input a0="q" a1="f"/>
+	<output a0="W"/>
+</command>
+<element type="point" label="W">
+	<show object="true" label="true"/>
+	<objColor r="64" g="64" b="64" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	
+	<animation step="0.1" speed="1" type="0" playing="false"/>
+	<coords x="0.0" y="0.0" z="1.0"/>
+	<pointSize val="5"/>
+	<pointStyle val="0"/>
+</element>
+<element type="line" label="e_1">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	<coords x="1.0" y="-1.0" z="0.0"/>
+</element>
+<command name="Semicircle">
+	<input a0="A" a1="B"/>
+	<output a0="s_1"/>
+</command>
+<element type="conicpart" label="s_1">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+<command name="Locus">
+	<input a0="M_2" a1="C"/>
+	<output a0="loc1"/>
+</command>
+<element type="locus" label="loc1">
+	<show object="true" label="false"/>
+	<objColor r="0" g="0" b="0" alpha="0.0"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
+	<lineStyle thickness="5" type="0" typeHidden="1"/>
+	</element>
+</construction>
+</geogebra>

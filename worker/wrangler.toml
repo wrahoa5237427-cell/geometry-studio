@@ -1,0 +1,26 @@
+# Cấu hình deploy Cloudflare Worker "cầu nối Claude ↔ Geometry Studio" — chạy được trên gói MIỄN PHÍ.
+# Deploy:  npm install   →   npx wrangler login   →   npx wrangler deploy      (xem HUONG_DAN_KET_NOI_CLAUDE.md)
+
+name = "geometry-claude"          # tên Worker; địa chỉ sẽ là https://geometry-claude.<tên-miền-phụ-của-thầy>.workers.dev
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# Durable Object (bản SQLite — gói Free chỉ cho loại này): mỗi "mã bí mật" là một phòng nối trang web với Claude.
+[[durable_objects.bindings]]
+name = "GS_RELAY"
+class_name = "GsRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GsRelay"]
+
+# --- Nếu wrangler (bản mới) báo lỗi về "migrations", xoá 3 dòng [[migrations]] ở trên và dùng 3 dòng sau thay thế (Cloudflare gọi là "exports"):
+# [exports.GsRelay]
+# type = "durable-object"
+# storage = "sqlite"
+
+[vars]
+# Tuỳ chọn, tăng bảo mật: chỉ cho các website này mở kết nối WebSocket vào Worker (cách nhau bằng dấu phẩy), ví dụ:
+# ALLOWED_ORIGINS = "https://geometry-studio.pages.dev,https://toan.ten-ban.vn"
+# Để trống = website nào có "mã bí mật" cũng nối được (mã dài 24 ký tự ngẫu nhiên nên vẫn an toàn).
+ALLOWED_ORIGINS = ""

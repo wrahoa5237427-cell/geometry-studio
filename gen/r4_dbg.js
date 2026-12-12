@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const S = process.argv[2];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } });
+  await ctx.route(/fonts\.googleapis\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
+  await ctx.route(/fonts\.gstatic\.com/, r => r.abort());
+  const p = await ctx.newPage();
+  p.on('pageerror', e => console.log('pageerror', e.message));
+  await p.goto('file://' + S + '/build/geometry-studio-dist/index.html'); await sleep(900);
+  await p.evaluate(() => { const t = mk('Txt', [-4, 2, 'Hello']); recompute(); commit(); window.__t = t.id; window.__ev = []; cv.addEventListener('dblclick', e => window.__ev.push('dbl@' + e.target.tagName)); cv.addEventListener('click', e => window.__ev.push('click@' + e.target.tagName + ':' + e.detail)); });
+  const pos = await p.evaluate(() => { const b = txBox(byId(window.__t)), r = cv.getBoundingClientRect(); return [r.left + (b.x0 + b.x1) / 2, r.top + (b.y0 + b.y1) / 2]; });
+  console.log('pos', pos);
+  await p.mouse.dblclick(pos[0], pos[1]); await sleep(200);
+  console.log(await p.evaluate(() => ({ ev: window.__ev, open: document.querySelector('#md').open, hit: (() => { const r = cv.getBoundingClientRect(); const o = hit({ clientX: r.left + 0, clientY: 0 }); return 0 })(), sel })));
+  await p.mouse.move(pos[0] + 300, pos[1]);
+  await p.mouse.click(pos[0] + 400, pos[1] + 100);
+  await p.mouse.dblclick(pos[0], pos[1]); await sleep(200);
+  console.log(await p.evaluate(() => ({ ev: window.__ev, open: document.querySelector('#md').open })));
+  await b.close();
+})();

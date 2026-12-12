@@ -1,0 +1,122 @@
+\section*{Lời giải của Gemini}
+
+\textbf{a) Chứng minh bốn điểm $A, H, D, C$ cùng thuộc một đường tròn.}
+
+Gọi $I$ là trung điểm của đoạn thẳng $HC$.
+
+Vì $\triangle ABC$ vuông tại $A$ nên $\widehat{HAC} = 90^\circ$. Xét $\triangle HAC$ vuông tại $A$ có $AI$ là đường trung tuyến ứng với cạnh huyền $HC$, suy ra
+\[
+IA = IH = IC = \dfrac{HC}{2} .
+\]
+
+Vì đường thẳng qua $H$ vuông góc với $BC$ tại $D$ nên $\widehat{HDC} = 90^\circ$. Xét $\triangle HDC$ vuông tại $D$ có $DI$ là đường trung tuyến ứng với cạnh huyền $HC$, suy ra
+\[
+ID = IH = IC = \dfrac{HC}{2} .
+\]
+
+Từ đó ta có
+\[
+IA = IH = ID = IC = \dfrac{HC}{2} .
+\]
+Vậy bốn điểm $A, H, D, C$ cùng thuộc đường tròn tâm $I$, đường kính $HC$.
+
+\textbf{b) Chứng minh $AE \cdot BC = EH \cdot AB$ và $\widehat{EMH} = 90^\circ$.}
+
+\textbf{Ý 1: Chứng minh $AE \cdot BC = EH \cdot AB$.}
+
+Xét $\triangle EHA$ và $\triangle BAC$ có $\widehat{EAH} = \widehat{BAC} = 90^\circ$.
+
+Ta có $\widehat{AEH} = \widehat{CED}$ (hai góc đối đỉnh). Trong $\triangle EDC$ vuông tại $D$ và $\triangle ABC$ vuông tại $A$ có chung góc nhọn $\widehat{ACB}$ nên
+\[
+\widehat{CED} = 90^\circ - \widehat{ACB} = \widehat{ABC} .
+\]
+Suy ra $\widehat{AEH} = \widehat{ABC}$.
+
+Do đó $\triangle EHA \sim \triangle BAC \text{ (g.g)}$, suy ra tỉ số đồng dạng
+\[
+\dfrac{EH}{BA} = \dfrac{AE}{BC} \Rightarrow AE \cdot BC = EH \cdot AB .
+\]
+
+\textbf{Ý 2: Chứng minh $\widehat{EMH} = 90^\circ$.}
+
+Gọi $N$ là giao điểm của đường thẳng $AM$ và đường thẳng $ED$. Ta có $AM \perp ED$ tại $N$ và $BC \perp ED$ tại $D$, suy ra $AM \parallel BC$.
+
+Áp dụng định lí Thalès trong $\triangle EDC$ với $AN \parallel DC$, ta có
+\[
+\dfrac{AN}{DC} = \dfrac{EA}{EC} \quad \text{và} \quad \dfrac{DN}{ED} = \dfrac{AC}{EC} .
+\]
+
+Mặt khác, xét $\triangle EDC$ và $\triangle ABC$ có $\widehat{EDC} = \widehat{BAC} = 90^\circ$ và chung góc $\widehat{ACB}$, nên $\triangle EDC \sim \triangle ABC \text{ (g.g)}$, suy ra
+\[
+\dfrac{ED}{AB} = \dfrac{EC}{BC} = \dfrac{DC}{AC} .
+\]
+
+Từ $\dfrac{DC}{AC} = \dfrac{EC}{BC}$, ta biến đổi được
+\[
+\dfrac{EA}{EC} = \dfrac{EC - AC}{EC} = 1 - \dfrac{AC}{EC} = 1 - \dfrac{DC}{BC} = \dfrac{BC - DC}{BC} = \dfrac{BD}{BC} .
+\]
+Do đó
+\[
+AN = DC \cdot \dfrac{BD}{BC} .
+\]
+
+Lại có $MN \parallel BD$ (do $AM \parallel BC$) và hai đường thẳng $ED, FD$ cắt nhau tại $D$, áp dụng hệ quả định lí Thalès ta có
+\[
+\dfrac{MN}{BD} = \dfrac{DN}{ED} = \dfrac{AC}{EC} = \dfrac{DC}{BC} \Rightarrow MN = BD \cdot \dfrac{DC}{BC} .
+\]
+
+Từ các kết quả trên suy ra $AN = MN$. Vì $A, N, M$ thẳng hàng ($N$ nằm giữa $A$ và $M$) nên $N$ là trung điểm của đoạn thẳng $AM$.
+
+Mà $ED \perp AM$ tại $N$, nên $ED$ là đường trung trực của đoạn thẳng $AM$.
+
+Vì $E$ và $H$ cùng nằm trên đường thẳng $ED$ nên theo tính chất đường trung trực, ta có $EA = EM$ và $HA = HM$.
+
+Xét $\triangle EHA$ và $\triangle EHM$ có $EA = EM$, $HA = HM$ và cạnh chung $EH$, suy ra $\triangle EHA = \triangle EHM \text{ (c.c.c)}$, do đó
+\[
+\widehat{EMH} = \widehat{EAH} = 90^\circ .
+\]
+
+\textbf{c) Chứng minh tam giác $HKM$ là tam giác cân.}
+
+Từ chứng minh ở ý b), ta có $\triangle EHA = \triangle EHM$ nên $\widehat{EHM} = \widehat{EHA}$, suy ra $\widehat{DHM} = \widehat{DHA}$ (hai góc kề bù với hai góc bằng nhau).
+
+Xét $\triangle AHD$ và $\triangle MHD$ có $HA = HM$, $\widehat{DHA} = \widehat{DHM}$ và cạnh chung $HD$, suy ra $\triangle AHD = \triangle MHD \text{ (c.g.c)}$, do đó $\widehat{HMD} = \widehat{HAD}$.
+
+Mặt khác, bốn điểm $A, H, D, C$ cùng thuộc đường tròn đường kính $HC$ (theo ý a) nên
+\[
+\widehat{HAD} = \widehat{HCD} \quad \text{(hai góc nội tiếp cùng chắn cung } HD\text{)} .
+\]
+Suy ra $\widehat{HMD} = \widehat{HCD}$, tức là $\widehat{HMF} = \widehat{HCF}$ (do $F, M, D$ thẳng hàng và $C, H, F$ thẳng hàng).
+
+Xét tứ giác $HMCF$ có hai đỉnh $M$ và $C$ cùng nhìn đoạn thẳng $HF$ dưới hai góc bằng nhau ($\widehat{HMF} = \widehat{HCF}$), nên bốn điểm $H, M, C, F$ cùng thuộc một đường tròn.
+
+Lại có điểm $F$ thuộc đường tròn $(O)$ đường kính $BC$ ($F \neq B, C$) nên $\widehat{BFC} = 90^\circ$, tức là $\widehat{HFC} = 90^\circ$. Do đó đường tròn ngoại tiếp tứ giác $HMCF$ có đường kính là $HC$, suy ra $\widehat{HMC} = 90^\circ$.
+
+Đồng thời, điểm $K$ thuộc đường tròn $(O)$ đường kính $BC$ ($K \neq B, C$) nên $\widehat{BKC} = 90^\circ$, tức là $\widehat{MKC} = 90^\circ$ (do $B, M, K$ thẳng hàng).
+
+Xét tứ giác $MKHC$ có $\widehat{HMC} = \widehat{MKC} = 90^\circ$, nên bốn điểm $M, K, H, C$ cùng thuộc đường tròn đường kính $MC$. Từ tứ giác nội tiếp $MKHC$, ta có
+\[
+\widehat{HKM} = \widehat{HCM} \quad \text{(hai góc nội tiếp cùng chắn cung } HM\text{)} .
+\]
+
+Vì năm điểm $A, M, H, D, C$ cùng thuộc đường tròn đường kính $HC$, ta có
+\[
+\widehat{HCM} = \widehat{HAM} \quad \text{(hai góc nội tiếp cùng chắn cung } HM\text{)} .
+\]
+Mà $AM \parallel BC$ nên $\widehat{HAM} = \widehat{ABC}$ (hai góc so le trong), suy ra
+\[
+\widehat{HKM} = \widehat{ABC} .
+\]
+
+Mặt khác, vì $HA = HM$ (chứng minh ở ý b) nên $\triangle AHM$ cân tại $H$, do đó
+\[
+\widehat{AHM} = 180^\circ - 2\widehat{HAM} = 180^\circ - 2\widehat{ABC} .
+\]
+Vì $A, H, B$ thẳng hàng nên $\widehat{BHM} = 180^\circ - \widehat{AHM} = 2\widehat{ABC}$.
+
+Lại có $B, M, K$ thẳng hàng ($M$ nằm giữa $B$ và $K$) nên $\widehat{BHM}$ là góc ngoài tại đỉnh $H$ của $\triangle KHM$, suy ra
+\[
+\widehat{BHM} = \widehat{HKM} + \widehat{HMK} \Rightarrow 2\widehat{ABC} = \widehat{ABC} + \widehat{HMK} \Rightarrow \widehat{HMK} = \widehat{ABC} .
+\]
+
+Từ hai kết quả trên suy ra $\widehat{HKM} = \widehat{HMK}$. Vậy tam giác $HKM$ cân tại $H$.

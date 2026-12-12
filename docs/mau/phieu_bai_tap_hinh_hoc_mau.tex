@@ -1,0 +1,452 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFileExists{vietnamese.ldf}{\usepackage[vietnamese]{babel}}{}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2cm]{geometry}
+\usepackage{microtype}\setlength{\emergencystretch}{3em}
+\usepackage{indentfirst}\setlength{\parindent}{1.2em}
+\linespread{1.1}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ch}{\mathrel{\vdots}}
+\newcommand{\kch}{\mathrel{\not\vdots}}
+\DeclareMathOperator{\UCLN}{UCLN}\DeclareMathOperator{\BCNN}{BCNN}
+\DeclareMathOperator{\tg}{tg}\DeclareMathOperator{\cotg}{cotg}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{graphicx,booktabs,array,enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\usepackage{tikz}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\AtBeginDocument{\renewcommand{\contentsname}{Mục lục}\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}}
+\usepackage[unicode,hidelinks]{hyperref}
+\pagestyle{empty}
+\newcommand{\Bai}[1]{\textbf{Bài #1.}}
+\begin{document}
+\begin{center}
+{\Large\bfseries PHIẾU BÀI TẬP HÌNH HỌC}\\[3pt]
+{\large Tam giác và đường tròn}
+\end{center}
+\noindent Họ và tên: \dotfill\ Lớp: \makebox[2.5cm]{\dotfill}\ Ngày: \makebox[3cm]{\dotfill}
+\bigskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{1} Cho tam giác $ABC$ vuông tại $A$, $AB=6$, $AC=4{,}5$. Kẻ đường cao $AH$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Tính $BC$ và $AH$.
+\item Tính $BH$ và $CH$.
+\item Chứng minh $AH^{2}=BH\cdot CH$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.6943cm, y=0.6943cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6,0);
+  \coordinate (C) at (0,4.5);
+  \coordinate (H) at (2.16,2.88);
+  \begin{scope}
+    \clip (-0.84,-0.84) rectangle (6.84,5.34);
+    \draw[gs-de, fill=gsInk, fill opacity=0.1] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-them] (A) -- (H);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.3571,0.3522) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.3658,0.3614) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.3636,4.8684) {$C$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.5391,3.2525) {$H$};
+  \draw[color=gsInk, line width=0.4pt] (0.4033,0) -- (0.4033,0.4033) -- (0,0.4033);
+  \draw[color=gsInk, line width=0.4pt] (1.918,2.5574) -- (2.2407,2.3154) -- (2.4826,2.638);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{2} Cho tam giác $ABC$ cân tại $A$ có $AB=AC=5$, $BC=6$. Gọi $M$ là trung điểm của $BC$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Chứng minh $AM\perp BC$.
+\item Tính $AM$ và diện tích tam giác $ABC$.
+\item Tính $\sin\widehat{ABC}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.6943cm, y=0.6943cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3,4);
+  \coordinate (M) at (3,0);
+  \begin{scope}
+    \clip (-0.84,-0.84) rectangle (6.84,4.84);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (B);
+    \draw[color=gsInk, line width=0.4pt] (1.3785,2.0911) -- (1.6215,1.9089);
+    \draw[gs-de] (A) -- (C);
+    \draw[color=gsInk, line width=0.4pt] (4.3785,1.9089) -- (4.6215,2.0911);
+    \draw[gs-them] (A) -- (M);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1083,0.4202) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.3636,0.3684) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3658,4.3522) {$A$};
+  \draw[color=gsInk, line width=0.4pt] (0.7922,0) arc[start angle=0, end angle=53.1301, radius=0.7922];
+  \draw[color=gsInk, line width=0.4pt] (5.5247,0.6338) arc[start angle=126.8699, end angle=180, radius=0.7922];
+  \filldraw[color=gsInk, fill=gsInk] (M) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3938,0.3895) {$M$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{3} Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$. Vẽ đường kính $AD$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Chứng minh các tam giác $ABD$ và $ACD$ vuông.
+\item Chứng minh $\widehat{ADB}=\widehat{ACB}$, từ đó suy ra $\widehat{BAD}+\widehat{ACB}=90^\circ$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5444cm, y=0.5444cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (A) at (-0.6357,3.3475);
+  \coordinate (B) at (-3.5751,-1.7481);
+  \coordinate (C) at (3.6023,-1.7481);
+  \coordinate (O) at (0.0136,-0.4226);
+  \coordinate (D) at (0.663,-4.1928);
+  \begin{scope}
+    \clip (-4.8833,-5.3195) rectangle (4.9105,4.4742);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (0.0136,-0.4226) circle (3.8257);
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (D) -- (B);
+    \draw[gs-de] (D) -- (C);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1692,3.7967) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-4.0305,-1.2871) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.066,-1.2783) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.4801,0.0384) {$O$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.2336,-4.3434) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{4} Từ điểm $A$ nằm ngoài đường tròn $(O;3)$ với $OA=5$, kẻ các tiếp tuyến $AB$, $AC$ ($B$, $C$ là tiếp điểm). $OA$ cắt $BC$ tại $H$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Chứng minh $OA\perp BC$ tại $H$ và $H$ là trung điểm của $BC$.
+\item Tính $AB$ và $BC$.
+\item Chứng minh $OH\cdot OA=OB^{2}$ và tính $OH$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5207cm, y=0.5207cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (5,0);
+  \coordinate (B) at (1.8,2.4);
+  \coordinate (C) at (1.8,-2.4);
+  \coordinate (H) at (1.8,0);
+  \begin{scope}
+    \clip (-4.12,-4.12) rectangle (6.12,4.12);
+    \draw[gs-de] (O) circle (3);
+    \draw[gs-de] (A) -- (B);
+    \draw[gs-de] (A) -- (C);
+    \draw[gs-de] (B) -- (C);
+    \draw[gs-de] (O) -- (A);
+    \draw[gs-them] (O) -- (B);
+    \draw[gs-them] (O) -- (C);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1515,0.5725) {$O$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (5.4877,0.4696) {$A$};
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.2877,2.8819) {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.3634,-2.7241) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.3055,0.4967) {$H$};
+  \draw[color=gsInk, line width=0.4pt] (1.4774,1.9698) -- (1.9075,1.6472) -- (2.2302,2.0774);
+  \draw[color=gsInk, line width=0.4pt] (2.2302,-2.0774) -- (1.9075,-1.6472) -- (1.4774,-1.9698);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{5} Cho hình bình hành $ABCD$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Chứng minh $O$ là trung điểm của mỗi đường chéo.
+\item Chứng minh $S_{OAB}=S_{OBC}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5876cm, y=0.5876cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6,0);
+  \coordinate (D) at (1.0895,4.5019);
+  \coordinate (C) at (7.0895,4.5019);
+  \coordinate (O) at (3.5447,2.2509);
+  \begin{scope}
+    \clip (-0.9925,-0.9925) rectangle (8.082,5.4944);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[gs-de] (A) -- (C);
+    \draw[gs-de] (B) -- (D);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.2851,0.4917) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.4322,0.4271) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.5308,4.9354) {$D$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (7.5191,4.9372) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.7385,2.9624) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{6} Cho tam giác $ABC$ có $AB=13$, $BC=14$, $CA=15$. Đường tròn $(I)$ nội tiếp tam giác, tiếp xúc với $BC$ tại $H$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Tính diện tích tam giác $ABC$.
+\item Tính bán kính $r=IH$ của đường tròn nội tiếp.
+\item Tính $BH$ và $CH$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.2975cm, y=0.2975cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (14,0);
+  \coordinate (A) at (5,12);
+  \coordinate (I) at (6,4);
+  \coordinate (H) at (6,0);
+  \begin{scope}
+    \clip (-1.96,-1.96) rectangle (15.96,13.96);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (I) circle (4);
+    \draw[gs-them] (I) -- (H);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.0028,0.5731) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (14.8486,0.8597) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (5.8536,12.822) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (I) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.7479,4.7429) {$I$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.8848,0.8693) {$H$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{7} Cho đường tròn $(O)$, góc ở tâm $\widehat{AOB}=110^\circ$. Điểm $M$ nằm trên cung lớn $AB$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Tính $\widehat{AMB}$.
+\item Tính $\widehat{OAB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.6943cm, y=0.6943cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3,0);
+  \coordinate (B) at (-1.0261,2.8191);
+  \coordinate (M) at (-1.7207,-2.4575);
+  \begin{scope}
+    \clip (-3.84,-3.84) rectangle (3.84,3.84);
+    \draw[gs-de] (O) circle (3);
+    \draw[gs-de] (O) -- (A);
+    \draw[gs-de] (O) -- (B);
+    \draw[gs-de] (M) -- (A);
+    \draw[gs-de] (M) -- (B);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.3658,0.3614) {$O$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3658,0.3522) {$A$};
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.6603,3.1805) {$B$};
+  \draw[color=gsInk, fill=white] (M) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-1.6084,-2.8823) {$M$};
+  \draw[color=gsInk, line width=0.4pt] (0.7922,0) arc[start angle=0, end angle=110, radius=0.7922];
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.8494,1.2131) {$110^{\circ}$};
+  \draw[color=gsInk, line width=0.4pt] (-1.018,-2.0917) arc[start angle=27.5, end angle=82.5, radius=0.7922];
+\end{tikzpicture}
+\end{minipage}
+
+\medskip\noindent\hrule\medskip
+
+\noindent\begin{minipage}[c]{0.57\linewidth}
+\Bai{8} Cho hai đường tròn $(O;3)$ và $(P;2{,}5)$ cắt nhau tại $A$ và $B$, $OP=4$.
+\begin{enumerate}[label=\alph*),leftmargin=1.6em]
+\item Chứng minh $OP$ là đường trung trực của đoạn $AB$.
+\item Chứng minh $\widehat{OAP}=\widehat{OBP}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}\centering
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.4385cm, y=0.4385cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4,0);
+  \coordinate (A) at (2.3438,1.8727);
+  \coordinate (B) at (2.3438,-1.8727);
+  \begin{scope}
+    \clip (-4.33,-4.33) rectangle (7.83,4.33);
+    \draw[gs-de] (O) circle (3);
+    \draw[gs-de] (P) circle (2.5);
+    \draw[gs-them] (O) -- (P);
+    \draw[gs-de] (A) -- (B);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.5791,0.5723) {$O$};
+  \filldraw[color=gsInk, fill=gsInk] (P) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.5737,0.5632) {$P$};
+  \draw[color=gsInk, fill=white] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.5328,2.5379) {$A$};
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.0305,-1.6905) {$B$};
+\end{tikzpicture}
+\end{minipage}
+
+\clearpage
+\begin{center}{\large\bfseries ĐÁP SỐ VÀ GỢI Ý (dành cho giáo viên)}\end{center}
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=4.2em]
+\item $BC=7{,}5$; $AH=3{,}6$; $BH=4{,}8$; $CH=2{,}7$.
+\item $AM=4$; $S_{ABC}=12$; $\sin\widehat{ABC}=\dfrac45$.
+\item Chứng minh: góc nội tiếp chắn nửa đường tròn bằng $90^\circ$; hai góc nội tiếp cùng chắn cung $AB$.
+\item $AB=4$; $BC=4{,}8$; $OH=1{,}8$.
+\item Chứng minh: hai tam giác $OAB$, $OBC$ có chung đường cao hạ từ $B$ và $OA=OC$.
+\item $S_{ABC}=84$; $r=4$; $BH=6$; $CH=8$.
+\item $\widehat{AMB}=55^\circ$; $\widehat{OAB}=35^\circ$.
+\item Chứng minh: $OA=OB$, $PA=PB$ nên $OP$ là trung trực của $AB$; $\triangle OAP=\triangle OBP$ (c.c.c).
+\end{enumerate}
+\vfill\noindent\small\textit{Các hình trong phiếu do Claude vẽ trực tiếp trên Geometry Studio (kết nối MCP), engine thế đẹp, xuất TikZ và dán nguyên văn; số liệu trong đề đã được kiểm lại từ toạ độ hình.}
+\end{document}

@@ -1,0 +1,94 @@
+/* gs_engine.css — giao diện engine "Thế hình đẹp" (dùng biến màu của Geometry Studio nên tự đổi theo giao diện sáng/tối) */
+#gsb{width:min(1040px,96vw);max-height:92vh;flex-direction:column}
+#gsb[open]{display:flex}
+#gsb::backdrop{background:var(--scrim)}
+.gsb-h{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5);border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.gsb-h h2{margin:0;font:700 var(--t-3)/1.2 var(--f-ui)}
+.gsb-sub{flex:1;min-width:0;color:var(--mu);font-size:var(--t-1)}
+.gsb-b{padding:var(--s4) var(--s5);overflow:auto;flex:1;min-height:220px}
+.gsb-f{display:flex;gap:var(--s2);justify-content:flex-end;flex-wrap:wrap;padding:var(--s3) var(--s5);border-top:1px solid var(--line);background:var(--panel);flex:none}
+.gsb-lead{margin:0 0 var(--s4);line-height:1.5}
+.gsb-hint{color:var(--mu);font-size:var(--t-1);line-height:1.45;margin:var(--s1) 0}
+.gsb-hint code{font-size:.95em}
+.gsb-wait{display:flex;align-items:center;gap:var(--s3);padding:var(--s6) 0;justify-content:center;color:var(--mu)}
+.gsb-spin{width:18px;height:18px;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:gsb-rot .9s linear infinite}
+@keyframes gsb-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gsb-spin{animation:none}}
+.gsb-err{padding:var(--s4);border:1px solid var(--danger);border-radius:var(--r);color:var(--danger);line-height:1.5}
+.gsb-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.gsb-opts fieldset{border:1px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3) var(--s3);margin:0;min-width:0}
+.gsb-opts legend{font-weight:700;padding:0 var(--s1)}
+.gsb-r{display:flex;align-items:flex-start;gap:var(--s2);cursor:pointer;line-height:1.4;padding:3px 0}
+.gsb-r input{margin-top:3px}
+.gsb-line{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:3px 0}
+.gsb-line>span{min-width:64px;color:var(--mu)}
+.gsb-sec{margin:var(--s3) 0}
+.gsb-secT{font-weight:700;margin:var(--s3) 0 var(--s2)}
+.gsb-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.gsb-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper);cursor:pointer;font-weight:500}
+.gsb-chip small{color:var(--mu);font-weight:400}
+.gsb-chip input{margin:0}
+.gsb-chip.lock,.gsb-chip.base{cursor:default;background:var(--panel);border-style:dashed;color:var(--mu)}
+.gsb-det{margin:var(--s2) 0}
+.gsb-det summary{cursor:pointer;color:var(--accent);padding:4px 0}
+.gsb-ul{margin:var(--s1) 0 0;padding-left:var(--s5);line-height:1.5;max-height:200px;overflow:auto}
+.gsb-note{margin:var(--s3) 0;padding:var(--s2) var(--s3);border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);line-height:1.45}
+.gsb-note.warn{border-color:var(--warn);color:var(--text)}
+.gsb-run{padding:var(--s5) 0}
+.gsb-run-t{font-weight:700;margin-bottom:var(--s3)}
+.gsb-bar{height:10px;border-radius:999px;background:var(--panel-2);overflow:hidden;margin-bottom:var(--s2)}
+.gsb-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .15s linear}
+.gsb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+@media (max-width:720px){.gsb-two{grid-template-columns:1fr}}
+.gsb-card{border:1px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3) var(--s3);background:var(--paper);min-width:0}
+.gsb-card.after{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.gsb-cap{font-weight:700;margin-bottom:var(--s2)}
+.gsb-pv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gsb-pv svg{max-width:100%;max-height:100%;width:auto!important;height:100%!important}
+.gsb-pv.none{color:#666;font-size:var(--t-1)}
+.gsb-sc{margin-top:var(--s2)}
+.good{color:var(--ok);font-weight:700}
+.badv{color:var(--danger);font-weight:700}
+.gsb-cands{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.gsb-cb{flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:6px 12px;text-align:left}
+.gsb-cb small{color:var(--mu);font-weight:400}
+.gsb-cb.on{border-color:var(--accent);background:var(--accent-tint)}
+.gsb-sum{margin:var(--s3) 0;padding-left:var(--s5);line-height:1.6}
+.gsb-tb{border-collapse:collapse;margin:var(--s2) 0;min-width:320px}
+.gsb-tb th,.gsb-tb td{border-bottom:1px solid var(--line);padding:4px 14px 4px 0;text-align:left}
+.gsb-tb th:not(:first-child),.gsb-tb td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.gsb-auto{margin-top:var(--s3)}
+.gsb-ver{padding:var(--s3) var(--s4);border-radius:var(--r);border:1px solid var(--line-2);margin-bottom:var(--s3);line-height:1.45}
+.gsb-ver.ok{border-color:var(--ok);color:var(--ok)}
+.gsb-ver.warn{border-color:var(--warn)}
+.gsb-ver.bad{border-color:var(--danger);color:var(--danger)}
+.gsb-lint{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.gsb-lint li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding:6px var(--s2);border:1px solid var(--line);border-radius:var(--r);line-height:1.4}
+.gsb-lint[hidden]{display:none}
+.gsb-more{margin:var(--s2) 0 var(--s1)}
+.gsb-lint .tag{font-weight:700;font-size:13px;text-align:center;border-radius:999px;padding:2px 6px}
+.gsb-lint .bad .tag{background:var(--danger);color:var(--paper)}
+.gsb-lint .warn .tag{background:var(--warn);color:var(--paper)}
+.gsb-lint .info .tag{background:var(--panel-2);color:var(--mu)}
+.gsb-spark{width:100%;max-width:420px;height:auto;display:block}
+.gsb-spark rect{fill:var(--grid-2)}
+.gsb-spark rect.sel{fill:var(--accent)}
+.gsb-spark text{font:11px var(--f-ui);fill:var(--mu)}
+/* nhóm cài đặt trong hộp Xuất hình sang LaTeX */
+.eng-box{display:grid;gap:var(--s2);margin:var(--s2) 0 var(--s3);padding:var(--s2) var(--s3);border:1px solid var(--accent);border-radius:var(--r);background:var(--accent-tint);line-height:1.4}
+.eng-btns{display:flex;gap:var(--s2);flex-wrap:wrap}
+.eng-mut{color:var(--mu)}
+.eng-warn{color:var(--warn);font-weight:500}
+#gsbBtn svg,#gsbEval svg{pointer-events:none}
+#gsbBtn[hidden],#gsbEval[hidden]{display:none}
+
+/* patch84: danh sách điều kiện dùng engine (✓ đạt / ✗ chưa đạt) kèm nút sửa */
+.gsb-chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.gsb-chk li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.gsb-chk li.bad{border-color:var(--warn);background:var(--panel)}
+.gsb-chk .gsb-st{font-weight:700;text-align:center;color:var(--mu)}
+.gsb-chk li.ok .gsb-st{color:var(--ok,#15803d)}
+.gsb-chk li.bad .gsb-st{color:var(--danger)}
+.gsb-chk .gsb-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gsb-chk .gsb-tx small{color:var(--mu);line-height:1.4;font-size:var(--t-1)}
+.eng-stat button.sm{margin-left:var(--s1)}

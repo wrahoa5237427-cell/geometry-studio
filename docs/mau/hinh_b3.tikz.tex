@@ -1,0 +1,39 @@
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5444cm, y=0.5444cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (A) at (-0.6357,3.3475);
+  \coordinate (B) at (-3.5751,-1.7481);
+  \coordinate (C) at (3.6023,-1.7481);
+  \coordinate (O) at (0.0136,-0.4226);
+  \coordinate (D) at (0.663,-4.1928);
+  \begin{scope}
+    \clip (-4.8833,-5.3195) rectangle (4.9105,4.4742);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (0.0136,-0.4226) circle (3.8257);
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (D) -- (B);
+    \draw[gs-de] (D) -- (C);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1692,3.7967) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-4.0305,-1.2871) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.066,-1.2783) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (0.4801,0.0384) {$O$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.2336,-4.3434) {$D$};
+\end{tikzpicture}

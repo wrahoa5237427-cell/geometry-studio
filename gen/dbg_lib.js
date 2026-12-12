@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+const S = process.argv[2], DIST = S + '/build/geometry-studio-dist';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.route(/fonts\./, r => r.abort());
+  const p = await ctx.newPage(); p.on('pageerror', e => console.log('PAGEERR', e.message));
+  await p.goto('file://' + DIST + '/index.html'); await sleep(700);
+  await p.click('#tools .tgw[data-g="Công cụ bổ sung"] .tg'); await sleep(100);
+  await p.click('#tools .tgw[data-g="Công cụ bổ sung"] [data-lib]'); await sleep(200);
+  const info = () => p.evaluate(() => { const sc = document.querySelector('.libr'); return { st: sc.scrollTop, sh: sc.scrollHeight, ch: sc.clientHeight, slotIdx: [...document.querySelectorAll('#libtray li')].findIndex(x => x.classList.contains('tslot')), dragging: document.getElementById('lib').classList.contains('dragging'), trayOver: document.getElementById('libtray').classList.contains('over') } });
+  const el = await p.evaluate(() => { const e = document.querySelector('#libtray .trow[data-id="XRadAx"] .ltx') || document.querySelector('#libtray .trow:last-child .ltx'); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, id: e.closest('.trow').dataset.id } });
+  console.log('start', JSON.stringify(el), JSON.stringify(await info()));
+  await p.mouse.move(el.x, el.y); await p.mouse.down(); await p.mouse.move(el.x, el.y - 10, { steps: 3 });
+  const topY = await p.evaluate(() => document.querySelector('.libr').getBoundingClientRect().top + 14);
+  await p.mouse.move(el.x, topY, { steps: 10 });
+  console.log('moved', topY, JSON.stringify(await info()));
+  await sleep(1200);
+  console.log('held', JSON.stringify(await info()));
+  await p.mouse.up(); await sleep(150);
+  console.log('after', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#libtray .trow')].slice(0, 3).map(r => r.dataset.id))));
+  await b.close();
+})();

@@ -1,0 +1,15 @@
+{
+  "name": "geometry-claude-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker (miễn phí): MCP + cầu nối giữa Claude và trang Geometry Studio đang mở.",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node test/test_worker.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

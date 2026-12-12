@@ -1,0 +1,39 @@
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.6943cm, y=0.6943cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3,4);
+  \coordinate (M) at (3,0);
+  \begin{scope}
+    \clip (-0.84,-0.84) rectangle (6.84,4.84);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (B);
+    \draw[color=gsInk, line width=0.4pt] (1.3785,2.0911) -- (1.6215,1.9089);
+    \draw[gs-de] (A) -- (C);
+    \draw[color=gsInk, line width=0.4pt] (4.3785,1.9089) -- (4.6215,2.0911);
+    \draw[gs-them] (A) -- (M);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.1083,0.4202) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.3636,0.3684) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3658,4.3522) {$A$};
+  \draw[color=gsInk, line width=0.4pt] (0.7922,0) arc[start angle=0, end angle=53.1301, radius=0.7922];
+  \draw[color=gsInk, line width=0.4pt] (5.5247,0.6338) arc[start angle=126.8699, end angle=180, radius=0.7922];
+  \filldraw[color=gsInk, fill=gsInk] (M) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3938,0.3895) {$M$};
+\end{tikzpicture}

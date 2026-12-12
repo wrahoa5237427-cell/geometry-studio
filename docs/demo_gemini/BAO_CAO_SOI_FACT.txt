@@ -1,0 +1,110 @@
+KẾT QUẢ SOI FACT — 113 khẳng định về hình, 7 câu chỉ đọc được một phần.
+Tổng: ĐÚNG 82 · SAI 27 · SUY BIẾN 4.
+Đã đối chiếu trên 41 bản vẽ cùng cấu hình (vẽ lại hình, điểm tự do nhích nhẹ): "luôn đúng" = tính chất của hình; "chỉ đúng ở bản vẽ này" = trùng hợp do toạ độ.
+
+KHÔNG ĐÚNG (31) — sửa lại hoặc bỏ trước khi viết tiếp:
+1. [SAI] angrel A E H ~ C E D : doidinh
+   câu gốc: “Ta có ∠AEH = ∠CED (hai góc đối đỉnh).”
+   lý do: SAI: quan hệ "doidinh" — ∠AEH và ∠CED là CÙNG MỘT góc (tia EA ≡ tia EC, hai tia còn lại cũng trùng), KHÔNG phải hai góc đối đỉnh (∠AEH=55.713°, ∠CED=55.713°)
+2. [SAI] sim E H A ~ B A C
+   câu gốc: “do đó △EHA ~ △BAC (g.g), suy ra tỉ số đồng dạng”
+   lý do: △EHA ~ △BAC SAI về thứ tự đỉnh. Hai tam giác ĐỒNG DẠNG nhưng đúng phải là △EHA ~ △BCA (E↔B, H↔C, A↔A), tỉ số 0.2500. Các cặp cạnh tỉ lệ: EH/BC = HA/CA = AE/AB.
+3. [SAI] eq (EH)/(BA) = (AE)/(BC)
+   câu gốc: “(EH)/(BA) = (AE)/(BC) ⇒ AE * BC = EH * AB .”
+   lý do: (EH)/(BA) = 0.44378 | (AE)/(BC) = 0.14083 → SAI ở bước 1: "(EH)/(BA) = (AE)/(BC)" (0.44378 ≠ 0.14083). Đẳng thức ĐÚNG giữa bốn đoạn này: EH·BA = AE·BC (suy ra tỉ lệ thức tương ứng).
+4. [SAI] sim E D C ~ A B C
+   câu gốc: “Mặt khác, xét △EDC và △ABC có ∠EDC = ∠BAC = 90° và chung góc ∠ACB, nên △EDC ~ △ABC (g.g), suy ra”
+   lý do: △EDC ~ △ABC SAI về thứ tự đỉnh. Hai tam giác ĐỒNG DẠNG nhưng đúng phải là △EDC ~ △BAC (E↔B, D↔A, C↔C), tỉ số 0.9671. Các cặp cạnh tỉ lệ: ED/BA = DC/AC = CE/CB.
+5. [SAI] eq (EA)/(EC) = (EC - AC)/(EC) = 1 - (AC)/(EC) = 1 - (DC)/(BC) = (BC - DC)/(BC) = (BD)/(BC)
+   câu gốc: “(EA)/(EC) = (EC - AC)/(EC) = 1 - (AC)/(EC) = 1 - (DC)/(BC) = (BC - DC)/(BC) = (BD)/(BC) .”
+   lý do: (EA)/(EC) = 0.14563 | (EC - AC)/(EC) = 0.14563 | 1 - (AC)/(EC) = 0.14563 | 1 - (DC)/(BC) = 0.20099 | (BC - DC)/(BC) = 0.20099 | (BD)/(BC) = 0.20099 → SAI ở bước 3: "1 - (AC)/(EC) = 1 - (DC)/(BC)" (0.14563 ≠ 0.20099)
+6. [SAI] eq AN = DC * (BD)/(BC)
+   câu gốc: “AN = DC * (BD)/(BC) .”
+   lý do: AN = 0.61967 | DC * (BD)/(BC) = 0.85522 → SAI ở bước 1: "AN = DC * (BD)/(BC)" (0.61967 ≠ 0.85522). Không có đẳng thức tích nào đúng giữa bốn đoạn này.
+7. [SAI] eq (MN)/(BD) = (DN)/(ED) = (AC)/(EC) = (DC)/(BC)
+   câu gốc: “(MN)/(BD) = (DN)/(ED) = (AC)/(EC) = (DC)/(BC) ⇒ MN = BD * (DC)/(BC) .”
+   lý do: (MN)/(BD) = 0.57895 | (DN)/(ED) = 0.85437 | (AC)/(EC) = 0.85437 | (DC)/(BC) = 0.79901 → SAI ở bước 1: "(MN)/(BD) = (DN)/(ED)" (0.57895 ≠ 0.85437). Không có đẳng thức tích nào đúng giữa bốn đoạn này.
+8. [SAI] eq MN = BD * (DC)/(BC)
+   câu gốc: “(MN)/(BD) = (DN)/(ED) = (AC)/(EC) = (DC)/(BC) ⇒ MN = BD * (DC)/(BC) .”
+   lý do: MN = 0.61967 | BD * (DC)/(BC) = 0.85522 → SAI ở bước 1: "MN = BD * (DC)/(BC)" (0.61967 ≠ 0.85522). Không có đẳng thức tích nào đúng giữa bốn đoạn này.
+9. [SUY BIẾN] angx ∠HMF = ∠HCF
+   câu gốc: “suy ra ∠HMD = ∠HCD, tức là ∠HMF = ∠HCF (do F, M, D thẳng hàng và C, H, F thẳng hàng).”
+   lý do: Biểu thức "∠HMF = ∠HCF" không tính được: góc ∠HCF suy biến: ∠HCF SUY BIẾN: H, C, F thẳng hàng và H, F nằm cùng một phía của C (tia CH trùng tia CF) nên góc bằng 0°; không thể dùng làm góc của tam giác/tứ giác/đường tròn.
+10. [SUY BIẾN] quad H M C F
+   câu gốc: “xét tứ giác HMCF có hai đỉnh M và C cùng nhìn đoạn thẳng HF dưới hai góc bằng nhau (∠HMF = ∠HCF), nên bốn đi…”
+   lý do: KHÔNG phải tứ giác HMCF: các điểm C-H-F thẳng hàng (suy biến). Thứ tự HMCF sai: cạnh HM và CF cắt nhau tại H; ba đỉnh liên tiếp thẳng hàng tại F(quay đầu). Không có thứ tự nào tạo đa giác đơn.
+11. [SAI] cyc H M C F
+   câu gốc: “… nhìn đoạn thẳng HF dưới hai góc bằng nhau (∠HMF = ∠HCF), nên bốn điểm H, M, C, F cùng thuộc một đường tròn.”
+   lý do: KHÔNG đồng viên: ba điểm C,H,F thẳng hàng (thứ tự C-H-F) nên không thể cùng nằm trên một đường tròn; HMCF cũng KHÔNG phải một tứ giác.
+12. [SUY BIẾN] angx ∠HFC = 90°
+   câu gốc: “lại có điểm F thuộc đường tròn (O) đường kính BC (F ≠ B, C) nên ∠BFC = 90°, tức là ∠HFC = 90°.”
+   lý do: Biểu thức "∠HFC = 90°" không tính được: góc ∠HFC suy biến: ∠HFC SUY BIẾN: H, F, C thẳng hàng và H, C nằm cùng một phía của F (tia FH trùng tia FC) nên góc bằng 0°; không thể dùng làm góc của tam giác/tứ giác/đường tròn.
+13. [SAI] diam H C : M F
+   câu gốc: “do đó đường tròn ngoại tiếp tứ giác HMCF có đường kính là HC, suy ra ∠HMC = 90°.”
+   lý do: KHÔNG cùng thuộc đường tròn đường kính HC: M (∠HMC = 28.76° ≠ 90°); F (∠HFC = 0.00° ≠ 90°)
+14. [SUY BIẾN] cycquad H M C F
+   câu gốc: “do đó đường tròn ngoại tiếp tứ giác HMCF có đường kính là HC, suy ra ∠HMC = 90°.”
+   lý do: KHÔNG phải tứ giác nội tiếp HMCF: các điểm C-H-F thẳng hàng.
+15. [SAI] angx ∠HMC = 90°
+   câu gốc: “do đó đường tròn ngoại tiếp tứ giác HMCF có đường kính là HC, suy ra ∠HMC = 90°.”
+   lý do: ∠HMC = 28.76094 | 90° = 90.00000 → SAI ở bước 1: "∠HMC = 90°" (28.76094 ≠ 90.00000)
+16. [SAI] angx ∠HMC = ∠MKC = 90°
+   câu gốc: “xét tứ giác MKHC có ∠HMC = ∠MKC = 90°, nên bốn điểm M, K, H, C cùng thuộc đường tròn đường kính MC.”
+   lý do: ∠HMC = 28.76094 | ∠MKC = 90.00000 | 90° = 90.00000 → SAI ở bước 1: "∠HMC = ∠MKC" (28.76094 ≠ 90.00000)
+17. [SAI] cyc M K H C
+   câu gốc: “xét tứ giác MKHC có ∠HMC = ∠MKC = 90°, nên bốn điểm M, K, H, C cùng thuộc đường tròn đường kính MC.”
+   lý do: KHÔNG đồng viên. Chỉ {M,K,H} đồng viên với nhau; C KHÔNG thuộc đường tròn qua chúng.
+18. [SAI] diam M C : K H
+   câu gốc: “xét tứ giác MKHC có ∠HMC = ∠MKC = 90°, nên bốn điểm M, K, H, C cùng thuộc đường tròn đường kính MC.”
+   lý do: KHÔNG cùng thuộc đường tròn đường kính MC: H (∠MHC = 144.54° ≠ 90°)
+19. [SAI] cycquad M K H C
+   câu gốc: “từ tứ giác nội tiếp MKHC, ta có”
+   lý do: MKHC KHÔNG nội tiếp: KHÔNG đồng viên. Chỉ {M,K,H} đồng viên với nhau; C KHÔNG thuộc đường tròn qua chúng.
+20. [SAI] angx ∠HKM = ∠HCM
+   câu gốc: “∠HKM = ∠HCM (hai góc nội tiếp cùng chắn cung HM) .”
+   lý do: ∠HKM = 44.59172 | ∠HCM = 6.70155 → SAI ở bước 1: "∠HKM = ∠HCM" (44.59172 ≠ 6.70155)
+21. [SAI] angrel H K M ~ H C M : chancung
+   câu gốc: “∠HKM = ∠HCM (hai góc nội tiếp cùng chắn cung HM) .”
+   lý do: SAI: quan hệ "chancung" — hai góc chung dây HM nhưng K, C, H, M KHÔNG đồng viên nên KHÔNG phải hai góc nội tiếp cùng chắn một cung (∠HKM=44.592°, ∠HCM=6.702°)
+22. [SAI] cyc A M H D C
+   câu gốc: “vì năm điểm A, M, H, D, C cùng thuộc đường tròn đường kính HC, ta có”
+   lý do: KHÔNG đồng viên. Chỉ {A,H,D,C} đồng viên với nhau; M KHÔNG thuộc đường tròn qua chúng.
+23. [SAI] diam H C : A M D
+   câu gốc: “vì năm điểm A, M, H, D, C cùng thuộc đường tròn đường kính HC, ta có”
+   lý do: KHÔNG cùng thuộc đường tròn đường kính HC: M (∠HMC = 28.76° ≠ 90°)
+24. [SAI] angx ∠HCM = ∠HAM
+   câu gốc: “∠HCM = ∠HAM (hai góc nội tiếp cùng chắn cung HM) .”
+   lý do: ∠HCM = 6.70155 | ∠HAM = 55.71312 → SAI ở bước 1: "∠HCM = ∠HAM" (6.70155 ≠ 55.71312)
+25. [SAI] angrel H C M ~ H A M : chancung
+   câu gốc: “∠HCM = ∠HAM (hai góc nội tiếp cùng chắn cung HM) .”
+   lý do: SAI: quan hệ "chancung" — hai góc chung dây HM nhưng C, A, H, M KHÔNG đồng viên nên KHÔNG phải hai góc nội tiếp cùng chắn một cung (∠HCM=6.702°, ∠HAM=55.713°)
+26. [SAI] angx ∠HKM = ∠ABC
+   câu gốc: “∠HKM = ∠ABC .”
+   lý do: ∠HKM = 44.59172 | ∠ABC = 55.71312 → SAI ở bước 1: "∠HKM = ∠ABC" (44.59172 ≠ 55.71312)
+27. [SAI] between B M K
+   câu gốc: “lại có B, M, K thẳng hàng (M nằm giữa B và K) nên ∠BHM là góc ngoài tại đỉnh H của △KHM, suy ra”
+   lý do: M KHÔNG nằm giữa B và K. Thứ tự đúng: B-K-M
+28. [SAI] ext B H M of K H M
+   câu gốc: “lại có B, M, K thẳng hàng (M nằm giữa B và K) nên ∠BHM là góc ngoài tại đỉnh H của △KHM, suy ra”
+   lý do: ∠BHM KHÔNG phải góc ngoài tại H của △KHM: tia HM trùng cạnh HM của tam giác, nhưng B KHÔNG nằm trên tia đối của HK (B, H, K không thẳng hàng). Góc ngoài tại H = một cạnh của tam giác + phần KÉO DÀI của cạnh kia. Các tia đối có thể dùng: tia đối của HK: KHÔNG có điểm nào trong hình; tia đối của HM: KHÔNG có điểm nào trong hình.
+29. [SAI] angx ∠BHM = ∠HKM + ∠HMK
+   câu gốc: “∠BHM = ∠HKM + ∠HMK ⇒ 2∠ABC = ∠ABC + ∠HMK ⇒ ∠HMK = ∠ABC .”
+   lý do: ∠BHM = 111.42625 | ∠HKM + ∠HMK = 89.18345 → SAI ở bước 1: "∠BHM = ∠HKM + ∠HMK" (111.42625 ≠ 89.18345)
+30. [SAI] angx 2∠ABC = ∠ABC + ∠HMK
+   câu gốc: “∠BHM = ∠HKM + ∠HMK ⇒ 2∠ABC = ∠ABC + ∠HMK ⇒ ∠HMK = ∠ABC .”
+   lý do: 2∠ABC = 111.42625 | ∠ABC + ∠HMK = 100.30485 → SAI ở bước 1: "2∠ABC = ∠ABC + ∠HMK" (111.42625 ≠ 100.30485)
+31. [SAI] angx ∠HMK = ∠ABC
+   câu gốc: “∠BHM = ∠HKM + ∠HMK ⇒ 2∠ABC = ∠ABC + ∠HMK ⇒ ∠HMK = ∠ABC .”
+   lý do: ∠HMK = 44.59172 | ∠ABC = 55.71312 → SAI ở bước 1: "∠HMK = ∠ABC" (44.59172 ≠ 55.71312)
+
+~ CHỈ ĐỌC ĐƯỢC MỘT PHẦN (7 câu — phần chưa đọc KHÔNG được kiểm chứng; viết lại phần đó thành khẳng định riêng hoặc ghi rõ "chưa kiểm bằng máy"):
+- “vì đường thẳng qua H vuông góc với BC tại D nên ∠HDC = 90°.” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần có điểm: B
+- “Vậy bốn điểm A, H, D, C cùng thuộc đường tròn tâm I, đường kính HC.” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần có điểm: I
+- “vì E và H cùng nằm trên đường thẳng ED nên theo tính chất đường trung trực, ta có EA = EM và HA = HM.” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần nói về: trung trực
+- “c) Chứng minh tam giác tam giác HKM cân.” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần nói về: cân
+- “∠HAD = ∠HCD (hai góc nội tiếp cùng chắn cung HD) .” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần nói về: nội tiếp
+- “∠HKM = ∠HCM (hai góc nội tiếp cùng chắn cung HM) .” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần nói về: nội tiếp
+- “∠HCM = ∠HAM (hai góc nội tiếp cùng chắn cung HM) .” → chỉ đọc được MỘT PHẦN câu này; chưa đọc phần nói về: nội tiếp
+
+ĐÚNG (82):
+cyc A H D C; mid I H C; tri A B C; right B A C; angx ∠HAC = 90°; tri H A C; right H A C; eq IA = IH = IC = (HC)/(2); angx ∠HDC = 90°; tri H D C; right H D C; eq ID = IH = IC = (HC)/(2); eq IA = IH = ID = IC = (HC)/(2); diam H C : A D; eq AE * BC = EH * AB; angx ∠EMH = 90°; tri E H A; tri B A C; angx ∠EAH = ∠BAC = 90°; angx ∠AEH = ∠CED; tri E D C; right E D C; angx ∠CED = 90°- ∠ACB = ∠ABC; angx ∠AEH = ∠ABC; inter N : A M | E D; perp A M | E D; perp B C | E D; inter D : B C | E D; par A M | B C; par A N | D C; eq (AN)/(DC) = (EA)/(EC); eq (DN)/(ED) = (AC)/(EC); angx ∠EDC = ∠BAC = 90°; eq (ED)/(AB) = (EC)/(BC) = (DC)/(AC); eq (DC)/(AC) = (EC)/(BC); par M N | B D; inter D : E D | F D; eq AN = MN; col A N M; between A N M; mid N A M; perp E D | A M; inter N : E D | A M; perpbis E D | A M; col E D H; eq EA = EM; eq HA = HM; tri E H M; cong E H A ~ E H M; angx ∠EMH = ∠EAH = 90°; tri H K M; angx ∠EHM = ∠EHA; angx ∠DHM = ∠DHA; tri A H D; tri M H D; angx ∠DHA = ∠DHM; cong A H D ~ M H D; angx ∠HMD = ∠HAD; angx ∠HAD = ∠HCD; angrel H A D ~ H C D : chancung; angx ∠HMD = ∠HCD; col F M D; col C H F; on (O) : F; diam B C : F; angx ∠BFC = 90°; on (O) : K; diam B C : K; angx ∠BKC = 90°; angx ∠MKC = 90°; col B M K; quad M K H C; angx ∠HAM = ∠ABC; angrel H A M ~ A B C : soletrong; tri A H M; iso H : A M; angx ∠AHM = 180°- 2∠HAM = 180°- 2∠ABC; col A H B; angx ∠BHM = 180°- ∠AHM = 2∠ABC; tri K H M; angx ∠HKM = ∠HMK; iso H : K M

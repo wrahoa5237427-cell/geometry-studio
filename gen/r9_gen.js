@@ -1,0 +1,33 @@
+const { chromium } = require('playwright');
+const S = process.argv[2], DIST = S + '/build/geometry-studio-dist';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 800 } });
+  await ctx.route(/fonts\.googleapis\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
+  await ctx.route(/fonts\.gstatic\.com/, r => r.abort());
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file://' + DIST + '/index.html'); await sleep(900);
+  const r = await p.evaluate(async () => {
+    await TZX.ready();
+    TZ.axes = 0;
+    const out = {};
+    let code = tzGenerate({ ...TZ, wrap: 'tikz' }); out.lm0 = JSON.parse(JSON.stringify(window.__TZ_LM));
+    const lines = code.split('\n');
+    out.lm0lines = Object.keys(out.lm0).map(k => k + ': ' + lines[k - 1].trim().slice(0, 110));
+    const angs = objs.filter(o => o.t === 'Ang');
+    byId(1).s.tl = [-9, 7.5]; if (angs[0]) angs[0].s.tl = [4, -3];
+    code = tzGenerate({ ...TZ, wrap: 'tikz' });
+    out.lm1 = Object.keys(window.__TZ_LM).map(k => k + ': ' + code.split('\n')[k - 1].trim().slice(0, 130));
+    const res = TZX.render(code, { lm: window.__TZ_LM });
+    out.ok = res.ok; out.err = res.error;
+    out.nodes = res.nodes.map(n => ({ t: n.text.slice(0, 12), lm: n.lm && JSON.stringify(n.lm), cx: +n.cx.toFixed(2), cy: +n.cy.toFixed(2), at: n.at && [+n.at.x.toFixed(2), +n.at.y.toFixed(2)] }));
+    return out;
+  });
+  console.log(JSON.stringify(r.lm0lines, null, 1));
+  console.log(JSON.stringify(r.lm1, null, 1));
+  console.log(r.ok, r.err);
+  console.log(r.nodes.map(n => JSON.stringify(n)).join('\n'));
+  console.log('errs', JSON.stringify(errs));
+  await b.close();
+})();

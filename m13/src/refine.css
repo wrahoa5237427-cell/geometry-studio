@@ -1,0 +1,210 @@
+/* =====================================================================
+   GEOMETRY STUDIO · refine.css  v13  (nạp SAU app.*.css; gỡ file này là về nguyên trạng)
+   Giữ phông Roboto, giữ nhận diện mực xanh, bút đỏ. Quy tắc chung của lớp này:
+
+   - Màu đỏ bút chỉ dành cho NÉT VẼ (biểu tượng, chấm trên logo). Mọi trạng thái
+     "đang chọn" của giao diện dùng màu xanh: nền nhạt + viền đủ bốn cạnh. Không còn
+     vạch gạch chân hay vạch mép trái ở tab, công cụ, hàng, thanh lệnh, chú giải.
+   - Mỗi lớp nổi khai báo MỘT kiểu nâng: giao diện sáng = bóng gọn, tối = viền.
+   - Nhóm công cụ theo nghĩa; nút hiếm dùng thì im lặng cho đến khi rê chuột vào.
+   ===================================================================== */
+
+/* ---- Token ---------------------------------------------------------- */
+:root{
+  --edge:transparent;
+  --float-bg:var(--paper);
+  --chip:var(--paper);
+  --shadow:0 1px 2px rgb(16 27 54 / .16),0 6px 14px -4px rgb(16 27 54 / .22);
+  --shadow-sheet:0 1px 2px rgb(16 27 54 / .12),0 4px 10px -4px rgb(16 27 54 / .22);
+  --lift-hi:0 2px 4px rgb(16 27 54 / .14),0 16px 32px -10px rgb(16 27 54 / .34);
+}
+:root[data-theme=dark]{
+  --edge:var(--line);--float-bg:var(--panel);--chip:var(--panel-2);
+  --shadow:0 1px 2px rgb(0 0 0 / .5),0 6px 14px -4px rgb(0 0 0 / .55);
+  --shadow-sheet:0 1px 2px rgb(0 0 0 / .45),0 4px 10px -4px rgb(0 0 0 / .6);
+  --lift-hi:0 2px 4px rgb(0 0 0 / .5),0 16px 32px -10px rgb(0 0 0 / .7);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --edge:var(--line);--float-bg:var(--panel);--chip:var(--panel-2);
+    --shadow:0 1px 2px rgb(0 0 0 / .5),0 6px 14px -4px rgb(0 0 0 / .55);
+    --shadow-sheet:0 1px 2px rgb(0 0 0 / .45),0 4px 10px -4px rgb(0 0 0 / .6);
+    --lift-hi:0 2px 4px rgb(0 0 0 / .5),0 16px 32px -10px rgb(0 0 0 / .7);
+  }
+}
+input,textarea,select{caret-color:var(--pen);accent-color:var(--accent)}
+
+/* ---- Đầu trang: chuyển phần bằng công tắc phân đoạn ------------------
+   Thay gạch chân đỏ. Ô đang mở là một viên nổi trên nền xám; mọi ô cùng độ đậm
+   nên chữ không nhảy khi chuyển. Từ 1200px, công tắc nằm giữa đầu trang. */
+#modules{gap:2px;padding:3px;background:var(--panel);border-radius:10px}
+#modules .mod{border-radius:7px;transition:background-color var(--dur-fast) linear,color var(--dur-fast) linear}
+#modules .mod::after{display:none}
+#modules .mod:hover{background:var(--panel-2);color:var(--text)}
+#modules .mod[aria-current=page]{background:var(--chip);color:var(--text);font-weight:500;box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(16 27 54 / .12)}
+#modules .mod:focus-visible{outline-offset:-2px}
+@media (min-width:981px){#modules{align-self:center;height:38px}}
+@media (min-width:1200px){
+  #top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  #top .brand{justify-self:start}
+  #top .top-actions{justify-self:end}
+}
+@media (max-width:980px){#modules{height:40px;margin-bottom:var(--s2)}}
+
+/* ---- Bệ công cụ ------------------------------------------------------
+   Bỏ chín mũi tên, không thay bằng dấu phụ nào: mỗi nút chỉ còn biểu tượng.
+   Nhóm theo nghĩa (chọn | điểm, đường, đặc biệt | tròn, conic | đa giác, góc,
+   biến hình). Nhóm đang dùng = nền nhạt + viền xanh, hết gạch chân đỏ. */
+.tg{justify-content:center;min-width:40px;padding:0 9px}
+.tg .caret{display:none}
+.tg.has-on{background:var(--accent-tint);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tool.on{background:var(--accent-tint);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (min-width:981px){
+  #tools{gap:4px}
+  #tools .tgw:nth-child(1)::after,#tools .tgw:nth-child(4)::after,#tools .tgw:nth-child(6)::after{content:"";position:absolute;right:-3px;top:9px;bottom:9px;width:1px;background:var(--line)}
+}
+
+/* ---- Lớp nổi: sáng = bóng, tối = viền -------------------------------- */
+#stage,#sstage,#dstage{box-shadow:none}
+#toolbar,#stoolbar,#dtoolbar,.inrow,#asug,#aout,#sout,#kb,.tpop,#cm,.i-pop{border-color:var(--edge);background:var(--float-bg)}
+dialog{border-color:var(--edge);box-shadow:var(--lift-hi)}
+
+/* thanh lệnh: đầu thanh là ô nền xám ghi công cụ đang chọn, hết vạch đỏ */
+.inrow{min-height:48px;box-shadow:var(--shadow)}
+.inrow:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+#ribbon,#sribbon{margin-right:var(--s1);border-right:0;background:var(--panel);border-radius:calc(var(--r-lg) - 1px) 0 0 calc(var(--r-lg) - 1px)}
+
+/* chú giải: hết vạch trái và mũi tên */
+.i-pop{padding:var(--s3) var(--s4) var(--s4);box-shadow:var(--lift-hi)}
+.i-pop::before{display:none}
+
+/* nút "i": nét mảnh, đậm lên khi chỉ vào */
+.i-btn{border:1.5px solid currentColor;background:transparent;color:var(--mu);opacity:.7}
+.i-btn:hover,.i-btn:focus-visible,.i-btn[aria-expanded=true]{opacity:1;border-color:transparent}
+
+/* ---- Danh sách đối tượng --------------------------------------------- */
+.ar{margin:0 var(--s2);padding:8px var(--s2);border-top:0;border-radius:var(--r)}
+.ar+.ar{margin-top:2px}
+.ar.s{box-shadow:inset 0 0 0 1px var(--accent)}
+.ar.s .ad b{color:var(--accent-2)}
+.ac{position:sticky;top:0;z-index:1;background:var(--panel);font-weight:700}
+#list:empty::before{content:"Chưa có đối tượng nào. Chọn công cụ rồi bấm lên trang giấy, hoặc gõ lệnh vào thanh phía dưới."}
+
+/* ---- Bảng bên phải ----------------------------------------------------
+   "Xuất và lưu" neo ở đáy bảng như thanh hành động; phần trên là phần chỉnh. */
+#right>h4:last-of-type{margin-top:auto}
+#right button[data-x]{padding:0 10px}
+#right button[data-x=new]{color:var(--danger)}
+#right button[data-x=new]:hover{border-color:var(--danger)}
+
+/* ---- Cài đặt bật/tắt thành công tắc ---------------------------------- */
+.fld .ctl>input[type=checkbox]{
+  width:36px;height:20px;padding:2px;border:0;border-radius:10px;background:var(--line-2);place-content:center start;
+  transition:background-color var(--dur-fast) linear;
+}
+.fld .ctl>input[type=checkbox]::before{
+  clip-path:none;width:16px;height:16px;border-radius:50%;background:var(--paper);transform:none;
+  box-shadow:0 1px 2px rgb(16 27 54 / .35);transition:transform var(--dur-base) var(--ease-out);
+}
+.fld .ctl>input[type=checkbox]:checked{background:var(--accent);border:0}
+.fld .ctl>input[type=checkbox]:checked::before{transform:translateX(16px)}
+@media (forced-colors:active){
+  .fld .ctl>input[type=checkbox]{border:1px solid ButtonText}
+  .fld .ctl>input[type=checkbox]::before{background:ButtonText}
+  #modules .mod[aria-current=page],.tg.has-on,.tool.on,.ar.s{outline:2px solid Highlight}
+}
+
+/* ---- Menu thả xuống (select) ------------------------------------------
+   Dùng "select tùy biến" của trình duyệt (Chrome, Edge từ bản 135): vẫn là thẻ
+   <select> gốc nên bàn phím, trình đọc màn hình và biểu mẫu không đổi. Trình
+   duyệt chưa hỗ trợ thì tự giữ menu gốc như cũ. Áp cho cả chín ô chọn của app.
+   Ô chọn: mũi tên tự lật khi mở. Bảng chọn: cùng ngôn ngữ với mọi lớp nổi khác
+   (bo 8px, một lớp bóng, hàng bo 4px thụt 4px). Mục đang chọn = nền xanh nhạt
+   + dấu tích bên phải; mục đang trỏ = nền xám. */
+@supports (appearance:base-select){
+  select,::picker(select){appearance:base-select}
+  select{display:inline-flex;align-items:center;gap:var(--s2);padding:0 8px 0 10px;overflow:hidden;background-image:none}
+  .ar.sp select{padding:0 6px 0 8px}
+  select:open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  select::picker-icon{
+    content:"";flex:none;width:18px;height:18px;margin-inline-start:auto;background:var(--mu);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
+    transition:rotate var(--dur-base) var(--ease-out);
+  }
+  select:open::picker-icon{rotate:180deg;background:var(--accent)}
+  ::picker(select){
+    box-sizing:border-box;min-width:max(anchor-size(width),176px);margin:6px 0;padding:4px;
+    background:var(--float-bg);color:var(--text);border:1px solid var(--edge);border-radius:var(--r-lg);box-shadow:var(--shadow);
+    transition:opacity var(--dur-fast) var(--ease-out),translate var(--dur-fast) var(--ease-out);
+  }
+  @starting-style{::picker(select){opacity:0;translate:0 -4px}}
+  option{
+    display:flex;align-items:center;gap:var(--s2);min-height:36px;padding:0 10px;border-radius:var(--r);
+    font:400 var(--t-1)/1.3 var(--f-ui);color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) linear;
+  }
+  option:hover,option:focus{background:var(--panel-2)}
+  option:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+  option:checked{background:var(--accent-tint);color:var(--accent-2);font-weight:500}
+  option::checkmark{
+    content:"";order:2;flex:none;margin-inline-start:auto;width:16px;height:16px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+  }
+  option:not(:checked)::checkmark{visibility:hidden}
+  @media (pointer:coarse){option{min-height:44px}}
+  @media (prefers-reduced-motion:reduce){::picker(select),select::picker-icon{transition:none}}
+}
+
+/* ---- Công thức (KaTeX) -------------------------------------------------
+   KaTeX (Computer Modern) thấp hơn Roboto cùng cỡ, nên KHÔNG đặt bằng cỡ Roboto.
+   Hệ số lấy từ chiều cao chữ đo trên file phông (Roboto: chữ thường 0,528 em, chữ
+   hoa và chữ số 0,711 em; KaTeX: chữ thường 0,431, chữ số 0,668, chữ hoa 0,699):
+   khớp chữ thường cần x1,23; khớp chữ số x1,06; khớp chữ hoa x1,02.
+   - biểu thức có chữ thường (hàm số, phương trình): 1,24 em
+   - dòng giá trị chữ số lẫn x, y, a, b, r:          1,14 em
+   - dòng chỉ có chữ hoa và chữ số (tọa độ đỉnh):    1,12 em
+   Cả ba nhỉnh hơn mức khớp chiều cao, vì nét Computer Modern mảnh hơn Roboto nên
+   cùng chiều cao vẫn trông nhỏ hơn. */
+.katex{font-size:1.24em}
+.kn .katex{font-size:1.14em}
+.vtx .kn .katex{font-size:1.12em}
+.vtx{color:var(--text);align-items:baseline}
+
+/* ---- Bảng công cụ có chia mục (nhóm "Bổ sung") ---------------------------
+   Tiêu đề mục cùng ngôn ngữ với tiêu đề nhóm (.tph); bảng dài thì cuộn trong khung. */
+.tpop .tps{padding:12px 10px 4px;font:500 var(--t-1)/1.2 var(--f-ui);color:var(--mu)}
+.tpop .tph+.tps{padding-top:2px}
+.tpop{max-height:calc(100vh - 168px);overflow:auto}
+
+/* ---- Danh sách hình không gian: hàng gọn, lệnh dài không bị bẻ từng chữ ----
+   Chữ lệnh chiếm cả cột giữa; nút xóa và ô chọn vai trò xếp dọc ở cột phải. */
+.ar.sp{grid-template-columns:18px minmax(0,1fr) auto;column-gap:8px;row-gap:4px;align-items:start}
+.ar.sp .dot{margin-top:5px}
+.ar.sp .ad{grid-column:2;grid-row:1/3}
+.ar.sp .ib{grid-column:3;grid-row:1;justify-self:end}
+.ar.sp select{grid-column:3;grid-row:2;width:104px;min-height:30px}
+
+/* ---- Hình không gian: thanh công cụ dựng hình và tham số kéo được -------
+   Hàng công cụ nằm ngay trong thanh nổi của hình (nên hình tự chừa chỗ); mỗi nhóm là
+   một bảng chọn như ở hình phẳng. Ô đang dùng sáng bằng nền nhạt + viền xanh. */
+#stoolbar{flex-wrap:wrap}
+#stools{flex:1 1 100%;display:flex;align-items:center;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#stools .tg{min-width:0;padding:0 12px}
+#stools .stn{font:500 var(--t-1)/1 var(--f-ui)}
+#stools .tgrid{grid-template-columns:1fr;min-width:280px}
+.slr{display:flex;align-items:center;gap:8px}
+.slr input[type=range]{flex:1;min-width:80px}
+.slr b{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+/* hàng tham số (có thanh kéo và nút Chạy) cần cả bề rộng: không có ô vai trò; ô vai trò các hàng khác chỉ hiện viền khi chỉ vào */
+.ar.sp:has(.slr) select{display:none}
+.slr .sm{flex:none;white-space:nowrap}
+.ar.sp select{border-color:transparent;background-color:transparent;color:var(--mu)}
+.ar.sp:hover select,.ar.sp select:focus-visible,.ar.sp select:open{border-color:var(--line-2)}
+#stools label{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:var(--mu)}
+#stools label[hidden]{display:none}
+#stools input[type=number]{width:76px;min-height:32px}
+#stools{flex-wrap:wrap;row-gap:4px}
+#stools .tpop{max-height:min(70vh,520px);overflow:auto}
+#stools .tgrid{min-width:340px}
+#stools .tool{align-items:flex-start;padding-block:8px}
+#stools .tn b{display:block;font-weight:500}
+#stools .tn small{display:block;margin-top:2px;color:var(--mu);font-size:var(--t-1);line-height:1.35;white-space:normal}

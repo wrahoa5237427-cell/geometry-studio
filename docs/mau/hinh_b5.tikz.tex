@@ -1,0 +1,37 @@
+% Geometry Studio — cần \usepackage{tikz}
+% Giao diện: Mực xanh, bút đỏ. Đổi màu: sửa các dòng \definecolor. Đổi nét: sửa các kiểu gs-… ở đầu hình.
+\begin{tikzpicture}[x=0.5876cm, y=0.5876cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (6,0);
+  \coordinate (D) at (1.0895,4.5019);
+  \coordinate (C) at (7.0895,4.5019);
+  \coordinate (O) at (3.5447,2.2509);
+  \begin{scope}
+    \clip (-0.9925,-0.9925) rectangle (8.082,5.4944);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[gs-de] (A) -- (C);
+    \draw[gs-de] (B) -- (D);
+  \end{scope}
+  \filldraw[color=gsInk, fill=gsInk] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.2851,0.4917) {$A$};
+  \filldraw[color=gsInk, fill=gsInk] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (6.4322,0.4271) {$B$};
+  \filldraw[color=gsInk, fill=gsInk] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.5308,4.9354) {$D$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (7.5191,4.9372) {$C$};
+  \filldraw[color=gsInk, fill=gsInk] (O) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.7385,2.9624) {$O$};
+\end{tikzpicture}
