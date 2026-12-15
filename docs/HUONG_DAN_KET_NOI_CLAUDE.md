@@ -33,7 +33,7 @@ Toàn bộ **miễn phí**: Cloudflare Workers (gói Free) + Claude (gói Free �
 | Tài khoản **Cloudflare** | Thầy đã có vì đang đưa web lên Cloudflare. |
 | Tài khoản **Claude** (claude.ai) | Gói Free cũng được: thêm được **1** trình kết nối tùy chỉnh. |
 | **Node.js** bản LTS | Chỉ dùng để deploy Worker **một lần**. Tải ở <https://nodejs.org> → nút **LTS** → cài như phần mềm thường (Next → Next). Kiểm tra: mở cửa sổ lệnh, gõ `node -v`, thấy `v20…` trở lên là được. |
-| Hai gói zip của bản này, đã giải nén | `geometry-studio-dist-v14.4.zip` (web, để đưa lên Cloudflare Pages) và `geometry-studio-src-v14.4.zip` (mã nguồn: có `worker/`, `docs/`, `m13/`…). |
+| Hai gói zip của bản này, đã giải nén | `geometry-studio-dist-v14.4.zip` (web, để đưa lên Cloudflare Pages) và `geometry-studio-src-v14.4.1.zip` (mã nguồn: có `worker/`, `docs/`, `m13/`…). |
 
 ---
 
@@ -130,6 +130,8 @@ Giữ tab Geometry Studio mở (chấm xanh), sang Claude gõ:
 
 - *"Làm phiếu 6 bài hình học 9 về góc nội tiếp và tiếp tuyến, mỗi bài có hình, xuất file .tex biên dịch bằng XeLaTeX."*
 - *"Bài này: [dán đề]. Vẽ hình thật đẹp, đặt đúng số đo trong đề, cho mình TikZ."*
+- *"Giải các bài trong ảnh (hoặc tệp) đính kèm, bài nào cũng bằng phương tích, theo chuẩn lời giải của thầy. Xong cho mình tệp .tex bài sạch và tệp nháp."*
+- *"Chuẩn hóa lời giải này về văn phong chuẩn của thầy, giữ nguyên phương pháp: [dán lời giải]."*
 - *"Xem hình đang có trên màn hình, chấm điểm và sửa cho đẹp hơn mà không đổi tính chất."*
 - *"Hình này nhãn đang chồng nhau, chỉnh lại giúp."*
 - *"Làm bản ngắn: hình đặt bên phải đề (rộng 5,5 cm)."*
@@ -143,12 +145,12 @@ Phiếu mẫu do chính kết nối này tạo (8 bài, XeLaTeX sạch lỗi) n�
 
 ---
 
-## B7. Claude làm được gì (16 công cụ)
+## B7. Claude làm được gì (18 công cụ)
 
 | Công cụ | Việc |
 |---|---|
 | `gs_status` | xem trang nào đang mở, module nào, bao nhiêu đối tượng, engine sẵn sàng chưa |
-| `gs_help` | sổ tay lệnh/mẹo riêng của app này để Claude đọc trước khi vẽ (nay gồm cả lệnh của bản chính) |
+| `gs_help` | sổ tay lệnh/mẹo riêng của app này để Claude đọc trước khi vẽ (nay gồm cả lệnh của bản chính và cách giải bài theo chuẩn của thầy: chủ đề `giai`) |
 | `gs_run` | gõ lệnh vào ô lệnh như người (`A=(0,0)`, `Polygon(A,B,C)`, `Circle(A,B,C)`, `Incircle(A,B,C)`…) |
 | `gs_get_scene` | đọc toàn bộ cảnh: đối tượng, định nghĩa, giá trị, kiểu dáng |
 | `gs_edit` | sửa màu, nét, nét đứt, tô, nhãn, ẩn/hiện, ký hiệu bằng nhau, dời điểm tự do, xóa, đổi tên |
@@ -162,9 +164,11 @@ Phiếu mẫu do chính kết nối này tạo (8 bài, XeLaTeX sạch lỗi) n�
 | `gs_read_figure` | **Soi fact:** đọc hình thật trên trang, liệt kê cái gì đúng (thẳng hàng, vuông góc, đồng viên…) và các bẫy |
 | `gs_check_facts` | **Soi fact:** kiểm các khẳng định về hình do Claude viết (ĐÚNG / SAI / SUY BIẾN…), có đối chiếu nhiều bản vẽ |
 | `gs_check_solution` | **Soi fact:** đưa cả lời giải, bộ đọc theo luật rút khẳng định ra kiểm, làm "người kiểm thứ hai" |
+| `gs_audit_solution` | **Duyệt bài sạch** trước khi giao thầy: văn phong theo chuẩn, đúng phương pháp được yêu cầu, hình của bài đã kiểm xong, máy đọc lại từng câu của bài. Trả **ĐẠT** hoặc **CẦN SỬA** kèm lý do |
+| `gs_ledger` | **Sổ nhiều bài:** lập kế hoạch cả loạt (phương pháp từng bài), ghi bài nào xong / cần sửa, và xuất **bản nháp** kiểm chứng (mọi lệnh dựng, khẳng định đã kiểm) |
 | `gs_ui` | phương án cuối: bấm nút/ô/menu bất kỳ trên giao diện (cho phần 3D, bảng…) |
 
-Có sẵn ba **mẫu lời nhắc** trong menu của Claude: *"Giải bài hình học (hình đẹp + kiểm chứng từng nhận định)"*, *"Làm phiếu bài tập hình học có hình"* và *"Vẽ hình từ đề bài"*.
+Có sẵn bốn **mẫu lời nhắc** trong menu của Claude: *"Giải bài hình học (một bài hay cả loạt: chữ, ảnh hoặc tệp)"*, *"Làm phiếu bài tập hình học có hình"*, *"Vẽ hình từ đề bài"* và (mới) *"Chuẩn hóa lời giải về văn phong chuẩn (gọn, đẹp)"*. **Ô nhập đề không còn bắt buộc:** đề nằm trong ảnh hoặc tệp đính kèm thì để trống ô và đính kèm. Cách giải bài theo chuẩn của thầy, kể cả cả loạt 20 đến 100 bài: xem **B10**.
 
 ---
 
@@ -193,8 +197,8 @@ Có sẵn ba **mẫu lời nhắc** trong menu của Claude: *"Giải bài hình
 
 **Em CHƯA kiểm chứng được** (môi trường làm việc của em không có mạng ra ngoài)
 
-- Chưa deploy thử lên Cloudflare **thật**, chưa thêm thử vào claude.ai **thật**. Thay vào đó em đã chạy: (1) đúng tệp `worker.js` + lớp Durable Object trong môi trường Cloudflare **giả lập** (60 kiểm tra), (2) máy chủ thử dùng **cùng mã MCP + cầu nối**, nối bằng WebSocket thật với **Chrome thật** chạy web v14.4 (`e2e/`: hết giờ, ngắt giữa chừng, nhiều tab…; riêng Soi fact: 76 kiểm tra trên web và 36 kiểm tra qua đúng đường Claude đi), (3) phía trang với WebSocket giả: hộp thoại, trạng thái, Ctrl+Z, 19 lệnh mới, giao diện sáng/tối/điện thoại (`gen/m14_claude.js`, 103 kiểm tra), (4) phiếu mẫu biên dịch XeLaTeX. Nếu bước nào trên thực tế khác, thầy gửi nguyên thông báo lỗi cho Claude là sửa được.
-- **Chưa biết Claude thật có tuân thủ** quy trình Soi fact trong lời dặn của máy chủ hay không: đó là bài nghiệm thu ở mục A4 của HUONG_DAN_V14.4.md.
+- Chưa deploy thử lên Cloudflare **thật**, chưa thêm thử vào claude.ai **thật**. Thay vào đó em đã chạy: (1) đúng tệp `worker.js` + lớp Durable Object trong môi trường Cloudflare **giả lập** (130 kiểm tra, gồm cả sổ ghi nháp và công cụ duyệt bài), (2) máy chủ thử dùng **cùng mã MCP + cầu nối**, nối bằng WebSocket thật với **Chrome thật** chạy web v14.4 (`e2e/`: hết giờ, ngắt giữa chừng, nhiều tab…; riêng Soi fact: 76 kiểm tra trên web và 36 kiểm tra qua đúng đường Claude đi), (3) phía trang với WebSocket giả: hộp thoại, trạng thái, Ctrl+Z, 19 lệnh mới, giao diện sáng/tối/điện thoại (`gen/m14_claude.js`, 103 kiểm tra), (4) phiếu mẫu biên dịch XeLaTeX, (5) từ v14.4.1: đường giải bài theo chuẩn của thầy trên **Chrome thật** (`e2e/test_bai_iv.py`, 20 kiểm tra: dựng Bài IV, 91 khẳng định `ALL_VERIFIED`, bài mẫu của thầy duyệt **ĐẠT**, bản dài cũ bị bắt đủ 16 loại lỗi, sửa hình thì hồ sơ kiểm hết hiệu lực). Nếu bước nào trên thực tế khác, thầy gửi nguyên thông báo lỗi cho Claude là sửa được.
+- **Chưa biết Claude thật có tuân thủ** quy trình Soi fact và cách giải bài theo chuẩn của thầy trong lời dặn của máy chủ hay không: đó là bài nghiệm thu ở mục A4 của HUONG_DAN_V14.4.md (Soi fact) và mục B10 (giải bài). Máy chỉ bảo đảm được **cơ chế** (duyệt, sổ, nháp); Claude có chịu làm theo hay không chỉ biết khi thầy thử.
 
 ---
 
@@ -210,3 +214,44 @@ Có sẵn ba **mẫu lời nhắc** trong menu của Claude: *"Giải bài hình
 | Mở **hai tab** Geometry Studio cùng mã | Cả hai nối vào cùng cầu nối | Claude chọn tab đang **hiện** và mới hoạt động nhất. Muốn chắc ăn chỉ để một tab bật kết nối. |
 | Claude báo **"Trang này chưa có mô-đun Soi fact"** | Trang web đang mở là bản cũ (trước v14.4) | Tải lại trang (Ctrl+F5) sau khi deploy web v14.4. |
 | Claude chạy lệnh mới của bản chính mà báo **"Lệnh … không có"** | Cuộc trò chuyện cũ vẫn dùng sổ tay cũ của Worker | Deploy lại Worker (`npx wrangler deploy`), rồi mở cuộc trò chuyện mới. |
+| Claude trả lời kiểu cũ: có **"Bước 1, Bước 2"**, `\section` cho từng câu, chú thích hình, dấu ✓ | Worker chưa deploy bản 1.1, hoặc đang ở cuộc trò chuyện cũ | `npx wrangler deploy` trong thư mục `worker`, rồi mở cuộc trò chuyện **mới**. Hoặc nhắc: *"đọc gs_help chủ đề giai trước rồi làm"*. |
+| `gs_audit_solution` báo **CẦN SỬA** dù bài trông ổn | Hình của bài đã bị sửa sau lần kiểm cuối (hồ sơ kiểm hết hiệu lực), hoặc chưa đủ số khẳng định đã kiểm, hoặc một câu của bài sạch bị máy báo SAI | Xem câu bị báo trước: thường là lỗi thật (hoặc máy đọc nhầm ký hiệu). Nhờ Claude kiểm lại hình bằng `gs_check_facts` đến `ALL_VERIFIED` rồi duyệt lại. Chỉ khi chắc là máy đọc nhầm mới bảo Claude bỏ bước "đọc lại câu chữ", và Claude phải nói rõ việc đó. |
+
+## B10. Giải bài theo chuẩn của thầy: hàng loạt, nháp và bài sạch (từ v14.4.1)
+
+Chuẩn lấy từ lời giải gọn Bài IV (HSG Hà Nội) của chính thầy. Nguyên văn bài đó nằm trong Worker (`gs_help` chủ đề `mau`) và là bài mẫu mà máy phải duyệt **ĐẠT** không một cảnh báo.
+
+**Bài sạch** (thứ giao cho thầy) viết đúng văn phong của thầy:
+
+- Mỗi ý kết thúc bằng `\hfill $\blacksquare$`; nhiều ý thì dùng `enumerate`; xuống dòng hợp lý.
+- Không `\section` cho từng câu, không "Bước 1, Bước 2", không chú thích hình, không bổ đề rườm rà, không ẩn phụ α β γ vô ích, không "xét thế hình", không dấu ✓, không phụ lục.
+- Ít điểm phụ, như người thầy viết.
+
+**Hai đường, một nguồn.** Quy trình kiểm chứng (xét thế hình, Soi fact, dấu ✓ xanh) vẫn chạy đủ, nhưng nằm ở **bản nháp**, không lọt vào bài sạch:
+
+| | Bản nháp | Bài sạch |
+|---|---|---|
+| Chứa | mọi lệnh dựng, các câu xét thế hình (nằm giữa, cùng phía…), khẳng định đã kiểm, số lần vẽ lại, các lần duyệt | chỉ lời giải |
+| Ai ghi | **máy tự ghi** khi Claude vẽ và kiểm | Claude viết theo dàn ý đã chọn |
+| Cách lấy | nói *"cho mình bản nháp"* | là bài Claude trả mặc định, sau khi duyệt **ĐẠT** |
+
+Bài sạch **chưa được giao** cho đến khi `gs_audit_solution` trả **ĐẠT**. Máy duyệt bốn việc: (1) văn phong theo chuẩn; (2) đúng phương pháp thầy yêu cầu (phương tích, đồng dạng…); (3) hình của bài đó đã `ALL_VERIFIED` **sau** lần sửa hình cuối (hồ sơ do máy ghi, Claude không tự khai được); (4) máy **đọc lại từng câu** của bài sạch trên hình, để bài sạch không thể lệch khỏi điều đã kiểm. Hai đường dùng chung một dàn ý: không viết bản dài rồi "dọn" (dọn dễ làm mất ý), nên bài sạch vẫn đẹp và gọn.
+
+**Làm cả loạt (20, 50, 100 bài).** Đính kèm ảnh hoặc tệp đề (hoặc dán chữ), chọn mẫu *"Giải bài hình học…"* và để trống ô nhập, hoặc gõ yêu cầu như *"mọi bài dùng phương tích"*, *"bài 3 dùng đồng dạng, bài 5 dùng phương tích"*. Claude lập kế hoạch **một lần** (`gs_ledger`, hành động `plan`), rồi **mỗi bài đi đủ quy trình như nhau**: dựng hình, đọc, kiểm đến `ALL_VERIFIED`, viết bài sạch, duyệt. Bài thứ 20 không được làm "cho qua". Số bài lớn thì Claude chia đợt: xong đợt nào gửi thầy đợt đó, thầy bảo *"tiếp tục"*; sổ do Worker giữ nên không mất giữa các đợt. Kết quả: tệp `.tex` nhiều bài (bài sạch) và, khi thầy cần, tệp nháp.
+
+**Tệp kỹ năng `giai-hinh-hoc.skill` (tùy chọn).** Worker đã chứa cùng nội dung (Claude đọc qua `gs_help`), nên không bắt buộc. Nếu gói Claude của thầy cho thêm kỹ năng, có thể tải tệp này lên để Claude tự tìm đọc quy trình khi thầy nhờ giải bài hình.
+
+**Bài nghiệm thu (làm với Claude thật)**
+
+1. Deploy lại Worker, mở cuộc trò chuyện **mới**, bật `Geometry`; tab Geometry Studio đang mở, chấm xanh.
+2. Chọn mẫu *"Giải bài hình học…"*, dán đề Bài IV (hoặc đính kèm ảnh đề). Xem bài trả về: mỗi ý có `\hfill $\blacksquare$`; không có Bước, `\section`, chú thích hình, dấu ✓.
+3. Nói *"cho mình bản nháp"*: phải có các lệnh dựng và các khẳng định đã kiểm. Hỏi *"bài này duyệt ĐẠT chưa?"*: Claude phải nêu kết quả `gs_audit_solution`.
+4. Thử 5 bài cùng yêu cầu *"bằng phương tích"*: bài nào không dùng phương tích mà Claude vẫn giao là **chưa đạt** (máy phải báo lỗi phương pháp).
+5. **Chưa đạt** nếu: bài sạch còn "Bước", `\section`, chú thích hình, bổ đề rườm rà; Claude nói đã duyệt mà không gọi `gs_audit_solution`; bài cuối của loạt kém hẳn bài đầu; hoặc Claude hỏi lại đề thay vì đọc ảnh/tệp đính kèm. Gửi em lời giải cuối cùng với bản nháp là em biết lỗi nằm ở đâu.
+
+**Giới hạn (nói thẳng)**
+
+- Em **chưa thử được với Claude thật** (không có mạng ra ngoài): đã kiểm cơ chế duyệt, sổ và nháp; Claude có làm theo lời dặn hay không là bài nghiệm thu trên.
+- Bước máy "đọc lại câu chữ" theo luật, không phải AI: có thể đọc nhầm hoặc sót. Câu máy không đọc được thì được liệt kê, không im lặng bỏ qua.
+- Khi duyệt cả tệp nhiều bài một lượt, máy chỉ rà văn phong và hồ sơ (trên trang lúc đó chỉ còn hình của bài cuối nên không đọc lại câu chữ được). Vì vậy Claude duyệt **ngay sau khi viết xong từng bài**.
+- Bài hình không gian (3D): máy chưa kiểm được hình. Claude phải nói rõ "chưa kiểm bằng máy" và chỉ rà văn phong.

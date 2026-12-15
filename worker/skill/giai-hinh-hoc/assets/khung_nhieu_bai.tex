@@ -1,0 +1,65 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\pagestyle{empty}
+
+\newcommand{\goc}[1]{\widehat{#1}}
+
+\begin{document}
+\begin{center}\textbf{\large <Tiêu đề: chuyên đề hay tên bộ đề>}\end{center}
+
+\noindent\textbf{Bài 1.}
+Đề một ý: viết thẳng một đoạn văn.
+
+\begin{center}
+% <<< mã TikZ của gs_draw_figure (title="Bài 1"): dán nguyên văn, không chú thích >>>
+\end{center}
+
+\noindent\textbf{Lời giải.}
+Bài một ý: viết thẳng các đoạn, đoạn nào cũng một ý, cách nhau một dòng trống.
+
+Đoạn cuối nêu kết luận. \hfill $\blacksquare$
+
+\bigskip\hrule\bigskip
+
+\noindent\textbf{Bài 2.}
+Đề nhiều ý: viết đề bằng enumerate, nhãn giống bên lời giải.
+\begin{enumerate}[label=\arabic*),leftmargin=*,topsep=2pt,itemsep=2pt]
+  \item Ý thứ nhất của đề.
+  \item Ý thứ hai của đề.
+\end{enumerate}
+
+\begin{center}
+% <<< mã TikZ của gs_draw_figure (title="Bài 2") >>>
+\end{center}
+
+\noindent\textbf{Lời giải.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,topsep=2pt,itemsep=4pt]
+  \item Lời giải ý một. \hfill $\blacksquare$
+
+  \item Lời giải ý hai, nhiều đoạn thì cách nhau một dòng trống.
+
+  Đoạn kết. \hfill $\blacksquare$
+\end{enumerate}
+
+% Hình thứ hai của cùng một bài: đặt giữa hai \item, ngay trước ý dùng nó (như Bài IV).
+% Bài mới: \bigskip\hrule\bigskip nếu còn chỗ trên trang, hoặc \newpage nếu hình và lời giải sẽ bị cắt đôi.
+
+\end{document}

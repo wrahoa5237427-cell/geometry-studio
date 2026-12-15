@@ -1,0 +1,327 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\goc}[1]{\widehat{#1}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\bd}[1]{\medskip\par\noindent\textbf{#1}}
+\newcommand{\ok}{\textsuperscript{\textcolor{green!45!black}{\small$\checkmark$}}}
+
+\title{\textbf{Bài IV --- Lời giải hình học}\\[2pt]\large (dựng bằng Geometry Studio, các khẳng định về hình được kiểm chứng bằng GSFacts)}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Đề bài}
+Cho tam giác nhọn $ABC$ ($AB<AC$), các đường cao $AD,BE,CF$ đồng quy tại $H$.
+\begin{enumerate}[label=\arabic*),leftmargin=*]
+  \item Gọi $I$ là trung điểm của $BC$. Chứng minh bốn điểm $D,F,E,I$ cùng thuộc một đường tròn.
+  \item Đường thẳng $DF$ cắt đường thẳng $BH$ tại $K$. Gọi $L$ là điểm đối xứng với $K$ qua $H$. Gọi $P$ là giao điểm của $IE$ và $CH$. Chứng minh $LP\parallel HI$.
+  \item Đường thẳng qua $B$ vuông góc với $AB$ cắt đường trung trực của đoạn $BE$ tại $G$. Gọi $Q$ là điểm đối xứng với $D$ qua $H$. Chứng minh $\goc{EQL}=\goc{EGC}$.
+\end{enumerate}
+
+\section*{Quy ước và cách đọc dấu kiểm chứng}
+Đặt $\alpha=\goc{BAC}$, $\beta=\goc{ABC}$, $\gamma=\goc{ACB}$ (cả ba đều nhọn). Vì tam giác nhọn nên $D,E,F$ nằm trong các cạnh $BC,CA,AB$ và $H$ nằm trong tam giác.
+Điều kiện $AB<AC$ chỉ dùng để bảo đảm $D\neq I$ (nếu $D=I$ thì $AD$ vừa là đường cao vừa là trung tuyến, suy ra $AB=AC$).
+
+Dấu \ok{} đặt cạnh một khẳng định về hình nghĩa là khẳng định đó đã được GSFacts kiểm chứng (đúng trên hình dựng từ giả thiết và trên các bản vẽ lại có điểm tự do nhích nhẹ). Danh sách đầy đủ ở Phụ lục A. Dấu \ok{} \emph{chỉ} xác nhận sự kiện về hình; chuỗi lý do và các định lý được dùng không do máy kiểm (xem Phụ lục C).
+
+\bigskip
+\begin{center}
+\begin{tikzpicture}[x=0.9115cm, y=0.9115cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (9,0);
+  \coordinate (A) at (3,7);
+  \coordinate (D) at (3,0);
+  \coordinate (E) at (5.1882,4.4471);
+  \coordinate (F) at (1.3966,3.2586);
+  \coordinate (H) at (3,2.5714);
+  \coordinate (I) at (4.5,0);
+  \coordinate (K) at (2.11,1.8086);
+  \coordinate (L) at (3.89,3.3342);
+  \coordinate (P) at (4.7799,1.8086);
+  \coordinate (M) at (3.445,1.8086);
+  \begin{scope}
+    \clip (-1.26,-1.3748) rectangle (10.26,8.26);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (B) -- (E);
+    \draw[gs-de] (C) -- (F);
+    \draw[gs-them] (D) -- (F);
+    \draw[gs-them] (I) -- (E);
+    \draw[gs-them] (K) -- (P);
+    \draw[gs-kq] (L) -- (P);
+    \draw[gs-them] (H) -- (I);
+    \draw[gs-them] (3.75,2.3929) circle (2.5076);
+  \end{scope}
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt) node[below left, font=\small, inner sep=1.5pt, text=gsInk] {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt) node[below right, font=\small, inner sep=1.5pt, text=gsInk] {$C$};
+  \draw[color=gsInk, fill=white] (A) circle (1.292pt) node[above, font=\small, inner sep=1.5pt, text=gsInk] {$A$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt) node[below, font=\small, inner sep=1.5pt, text=gsInk] {$D$};
+  \draw[color=gsInk, fill=white] (E) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$E$};
+  \draw[color=gsInk, fill=white] (F) circle (1.292pt) node[left, font=\small, inner sep=1.5pt, text=gsInk] {$F$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt) node[above left, font=\small, inner sep=1.5pt, text=gsInk] {$H$};
+  \draw[color=gsInk, fill=white] (I) circle (1.292pt) node[below, font=\small, inner sep=1.5pt, text=gsInk] {$I$};
+  \draw[color=gsInk, fill=white] (K) circle (1.292pt) node[left, font=\small, inner sep=1.5pt, text=gsInk] {$K$};
+  \draw[color=gsInk, fill=white] (L) circle (1.292pt) node[above left, font=\small, inner sep=1.5pt, text=gsInk] {$L$};
+  \draw[color=gsInk, fill=white] (P) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$P$};
+  \draw[color=gsInk, fill=white] (M) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$M$};
+\end{tikzpicture}
+
+\captionof{figure}{Hình cho câu 1, 2. Đường tròn nét đứt đi qua $D,E,F,I$; $M=HI\cap KP$.}
+\end{center}
+
+\section*{Bổ đề 1 (các góc cơ bản của tam giác $DEF$)}
+\textbf{(a)} $\triangle BDF\sim\triangle BAC$, $\triangle CDE\sim\triangle CAB$, $\triangle AEF\sim\triangle ABC$\ok. Do đó
+\[
+\goc{BDF}=\goc{CDE}=\alpha,\qquad \goc{CED}=\goc{AEF}=\beta,\qquad \goc{AFE}=\goc{BFD}=\gamma .\ok
+\]
+\textbf{(b)} $\goc{ADF}=\goc{ADE}=90\dg-\alpha$, $\ \goc{BED}=\goc{BEF}=90\dg-\beta$, $\ \goc{CFD}=\goc{CFE}=90\dg-\gamma$\ok. Vậy $DA,EB,FC$ là các đường phân giác trong của tam giác $DEF$\ok, và $H$ là tâm đường tròn nội tiếp tam giác $DEF$\ok.
+
+\emph{Chứng minh.} (a) Tam giác $ABD$ vuông tại $D$ nên $BD=AB\cos\beta$; tam giác $CBF$ vuông tại $F$ nên $BF=BC\cos\beta$. Suy ra $\dfrac{BD}{BA}=\dfrac{BF}{BC}$, hai tam giác $BDF$ và $BAC$ có góc $B$ chung nên đồng dạng (c.g.c), với $D\leftrightarrow A$, $F\leftrightarrow C$. Hai cặp còn lại chứng minh tương tự.\\
+(b) Vì $F$ thuộc đoạn $AB$ nên tia $DF$ nằm trong góc $\goc{ADB}=90\dg$, do đó $\goc{ADF}=90\dg-\goc{BDF}=90\dg-\alpha$. Các đẳng thức còn lại suy ra tương tự (tia $DE$ nằm trong $\goc{ADC}$; tia $EF$ nằm trong $\goc{AEB}$; tia $ED$ nằm trong $\goc{BEC}$; tia $FD$ nằm trong $\goc{BFC}$; tia $FE$ nằm trong $\goc{AFC}$). Từ đó $\goc{ADF}=\goc{ADE}$ nên $DA$ là phân giác góc $EDF$; tương tự cho $EB$, $FC$. $\square$
+
+\section*{Câu 1}
+\textbf{Chứng minh.} Vì $\goc{BFC}=\goc{BEC}=90\dg$ nên $E,F$ thuộc đường tròn $(I)$ đường kính $BC$\ok; do đó $IB=IC=IE=IF$\ok.
+
+\emph{Góc ở tâm.} Tam giác $ABE$ vuông tại $E$ nên $\goc{ABE}=90\dg-\alpha$; vì $F$ thuộc tia $BA$ nên $\goc{EBF}=\goc{ABE}=90\dg-\alpha$\ok. Đây là góc nội tiếp nhọn của $(I)$ chắn cung $EF$ không chứa $B$, nên góc ở tâm tương ứng là
+\[\goc{EIF}=2\goc{EBF}=180\dg-2\alpha.\ok\]
+
+\emph{Góc tại $D$.} $F\in AB\setminus\{A\}$ và $E\in AC\setminus\{A\}$ nằm khác phía đối với đường thẳng $AD$ (vì $B,C$ khác phía $AD$)\ok. Do đó tia $DA$ nằm trong góc $\goc{EDF}$ và, theo Bổ đề 1,
+\[\goc{EDF}=\goc{ADF}+\goc{ADE}=2(90\dg-\alpha)=180\dg-2\alpha.\ok\]
+
+\emph{Kết luận.} Đường thẳng $EF$ chỉ cắt biên tam giác $ABC$ tại $E$ và $F$ nên không cắt đoạn $BC$; vì thế mọi điểm của đoạn $BC$, trong đó có $D$ và $I$, nằm cùng một phía đối với $EF$\ok. Hai điểm $D,I$ ($D\neq I$ vì $AB<AC$) cùng phía $EF$ và cùng nhìn đoạn $EF$ dưới góc $180\dg-2\alpha$ ($\goc{EDF}=\goc{EIF}$\ok), nên theo quỹ tích cung chứa góc, bốn điểm $D,F,E,I$ cùng thuộc một đường tròn\ok. $\blacksquare$
+
+\section*{Câu 2}
+\subsection*{Bước 2.1: vị trí các điểm $K$, $P$}
+\textbf{(i)} Theo Bổ đề 1, $H$ là tâm nội tiếp tam giác $DEF$, nằm trong tam giác này. Tia $EH$ (chính là tia $EB$) cắt cạnh $DF$ tại điểm $K$ nằm giữa $D$ và $F$\ok, và $H$ nằm giữa $E$ và $K$\ok. Điểm $K$ nằm trong tam giác $ABC$ nên thuộc đoạn $BE$. Vậy trên đường thẳng $BE$ các điểm có thứ tự $B,K,H,E$\ok.
+
+\textbf{(ii)} Trong tam giác $BEC$ có $I$ thuộc cạnh $BC$ và $H$ thuộc cạnh $BE$, nên hai đường $EI$ và $CH$ (xuất phát từ hai đỉnh $E$, $C$) cắt nhau tại điểm $P$ nằm trong tam giác, tức $P$ nằm giữa $E,I$\ok{} và giữa $C,H$\ok. Vì $C,H,F$ thẳng hàng và $H$ nằm giữa $C$, $F$ nên thứ tự trên $CF$ là $C,P,H,F$\ok.
+
+\subsection*{Bước 2.2: bốn điểm $K,P,E,F$ cùng thuộc một đường tròn}
+Vì $K$ thuộc tia $EB$ và $P$ thuộc tia $EI$ nên, do $IB=IE$,
+\[\goc{KEP}=\goc{BEI}=\goc{EBI}=\goc{EBC}=90\dg-\gamma .\ok\]
+Vì $K$ thuộc tia $FD$ và $P$ thuộc tia $FC$ nên, theo Bổ đề 1,
+\[\goc{KFP}=\goc{DFC}=90\dg-\gamma .\ok\]
+Vậy $\goc{KEP}=\goc{KFP}$. Hai đoạn $KE$ và $PF$ cắt nhau tại $H$ nên $KPEF$ là tứ giác lồi\ok, do đó $E,F$ cùng phía đối với $KP$. Theo quỹ tích cung chứa góc, $K,P,E,F$ cùng thuộc một đường tròn\ok.
+
+\subsection*{Bước 2.3: $KP\parallel BC$}
+Trong tứ giác nội tiếp lồi $KPEF$, hai góc $\goc{EKP}$ và $\goc{EFP}$ cùng chắn cung $EP$ (với $K,F$ cùng phía $EP$), nên
+\[\goc{EKP}=\goc{EFP}=\goc{EFC}=90\dg-\gamma=\goc{EBC}.\ok\]
+Hai góc $\goc{EKP}$ và $\goc{EBC}$ ở vị trí đồng vị: tia $KE$ và tia $BE$ cùng hướng (vì $K$ thuộc đoạn $BE$), còn $P$ và $C$ nằm cùng phía đường thẳng $BE$\ok. Vậy $KP\parallel BC$\ok.
+
+\subsection*{Bước 2.4: $LP\parallel HI$}
+Gọi $M$ là giao điểm của $HI$ và $KP$. Trong tam giác $HBC$ có $K\in HB$, $P\in HC$, $KP\parallel BC$ và $HI$ là trung tuyến. Do $KP\parallel BC$:
+\[\triangle HKM\sim\triangle HBI\ \Rightarrow\ \frac{KM}{BI}=\frac{HM}{HI},\qquad
+\triangle HMP\sim\triangle HIC\ \Rightarrow\ \frac{MP}{IC}=\frac{HM}{HI}.\ok\]
+Vì $BI=IC$ nên $KM=MP$: $M$ là trung điểm của $KP$\ok.
+
+Trong tam giác $KLP$ (không suy biến vì $P\notin BE$\ok) có $H$ là trung điểm $KL$ ($L$ đối xứng $K$ qua $H$) và $M$ là trung điểm $KP$, nên $HM\parallel LP$ (đường trung bình)\ok. Ba điểm $H,M,I$ thẳng hàng\ok, vậy
+\[LP\parallel HI .\ok\]
+(Hai đường thẳng này phân biệt vì $L\notin HI$\ok.) $\blacksquare$
+
+\bigskip
+\begin{center}
+\begin{tikzpicture}[x=0.6997cm, y=0.6997cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (9,0);
+  \coordinate (A) at (3,7);
+  \coordinate (D) at (3,0);
+  \coordinate (E) at (5.1882,4.4471);
+  \coordinate (F) at (1.3966,3.2586);
+  \coordinate (H) at (3,2.5714);
+  \coordinate (I) at (4.5,0);
+  \coordinate (K) at (2.11,1.8086);
+  \coordinate (L) at (3.89,3.3342);
+  \coordinate (G) at (7.1129,-3.0484);
+  \coordinate (Q) at (3,5.1429);
+  \begin{scope}
+    \clip (-1.4068,-4.4552) rectangle (10.4068,8.4068);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (B) -- (E);
+    \draw[gs-them] (D) -- (F);
+    \draw[gs-de] (B) -- (G);
+    \draw[gs-kq] (G) -- (E);
+    \draw[gs-kq] (G) -- (C);
+    \draw[gs-them] (G) -- (I);
+    \draw[gs-kq] (E) -- (Q);
+    \draw[gs-kq] (Q) -- (L);
+  \end{scope}
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.2122,0.3767) {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (9.3312,0.3269) {$C$};
+  \draw[color=gsInk, fill=white] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3278,7.3212) {$A$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3343,0.3277) {$D$};
+  \draw[color=gsInk, fill=white] (E) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (5.517,4.7716) {$E$};
+  \draw[color=gsInk, fill=white] (F) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.7838,3.0339) {$F$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.4258,2.4562) {$H$};
+  \draw[color=gsInk, fill=white] (I) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.707,0.3605) {$I$};
+  \draw[color=gsInk, fill=white] (K) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.5358,1.6928) {$K$};
+  \draw[color=gsInk, fill=white] (L) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.2052,3.0187) {$L$};
+  \draw[color=gsInk, fill=white] (G) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (7.5069,-2.9456) {$G$};
+  \draw[color=gsInk, fill=white] (Q) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3513,5.4785) {$Q$};
+  \draw[color=gsPen, line width=0.4pt] (3.4005,4.329) arc[start angle=-63.7999, end angle=-17.6392, radius=0.9071];
+  \draw[color=gsPen, line width=0.4pt] (3.3273,4.4777) arc[start angle=-63.7999, end angle=-17.6392, radius=0.7413];
+  \draw[color=gsPen, line width=0.4pt] (7.6192,-2.2306) arc[start angle=58.2405, end angle=104.4012, radius=0.9618];
+  \draw[color=gsPen, line width=0.4pt] (7.5266,-2.3801) arc[start angle=58.2405, end angle=104.4012, radius=0.786];
+  \draw[color=gsInk, line width=0.4pt] (0.3678,-0.1576) -- (0.5254,0.2102) -- (0.1576,0.3678);
+\end{tikzpicture}
+
+\captionof{figure}{Hình cho câu 3. Hai góc $\goc{EQL}$ và $\goc{EGC}$ cùng được đánh dấu hai cung; $BG\perp AB$; nét đứt $GI$ là đường trung trực của $BE$.}
+\end{center}
+
+\section*{Câu 3}
+\subsection*{Bước 3.1: $L$ nằm giữa $H$ và $E$}
+Trong tam giác $DEF$, $EK$ là phân giác nên $\dfrac{KD}{KF}=\dfrac{ED}{EF}$\ok, suy ra $KD=\dfrac{DF\cdot DE}{DE+EF}$\ok. Trong tam giác $DEK$, $DH$ là phân giác góc $EDK$ nên
+\[\frac{HE}{HK}=\frac{DE}{DK}=\frac{DE+EF}{DF}>1\ok\]
+(bất đẳng thức tam giác $DE+EF>DF$\ok). Vậy $HK<HE$\ok. Vì $L$ đối xứng $K$ qua $H$ và $K$ thuộc tia đối của tia $HE$, ta có $L$ thuộc tia $HE$ và $HL=HK<HE$, tức $H,L,E$ theo thứ tự đó\ok. Do đó tia $QL$ nằm trong góc $\goc{HQE}$ và
+\[\goc{EQL}=\goc{HQE}-\goc{HQL}.\ok \tag{1}\]
+
+\subsection*{Bước 3.2: $\goc{HQL}=90\dg-\alpha$}
+$H$ là trung điểm của $DQ$ và của $KL$\ok, nên $\triangle HDK=\triangle HQL$ (c.g.c, hai góc ở $H$ đối đỉnh)\ok. Vì tia $DH$ trùng tia $DA$ và tia $DK$ trùng tia $DF$, theo Bổ đề 1:
+\[\goc{HQL}=\goc{HDK}=\goc{ADF}=90\dg-\alpha.\ok \tag{2}\]
+
+\subsection*{Bước 3.3: các tính chất của $G$}
+\textbf{(a) $GI\parallel AC$.} $IB=IE$ nên $I$ thuộc trung trực của $BE$; $G$ cũng thuộc đường này. $G\neq I$ vì $I$ không thuộc đường thẳng qua $B$ vuông góc $AB$ (do $\beta\neq90\dg$)\ok. Vậy $GI$ là trung trực của $BE$\ok, nên $GI\perp BE$; mà $AC\perp BE$, suy ra $GI\parallel AC$\ok.
+
+\textbf{(b) Vị trí của $G$.} $GB=GE$ nên đường tròn $(G;GB)$ đi qua $E$ và tiếp xúc $AB$ tại $B$ (vì $GB\perp AB$)\ok. Đường tròn tiếp xúc nằm trọn một phía của $AB$, phía chứa $G$; do $E\notin AB$ nên $E,G$ cùng phía $AB$. Lại có $E,C$ cùng phía $AB$, nên $G,C$ cùng phía $AB$\ok. Vì $\goc{ABC}=\beta<90\dg=\goc{ABG}$ nên tia $BC$ nằm trong góc $\goc{ABG}$ và
+\[\goc{CBG}=90\dg-\beta ,\ok\]
+đồng thời $A$ và $G$ nằm khác phía đường thẳng $BC$.
+
+\textbf{(c) $\goc{BGI}=\goc{IGE}=90\dg-\alpha$.} Vì $E,G$ cùng phía $AB$ và $\goc{ABE}=90\dg-\alpha<90\dg$ nên tia $BE$ nằm trong góc $\goc{ABG}$ và $\goc{EBG}=90\dg-(90\dg-\alpha)=\alpha$\ok. Tam giác $GBE$ cân tại $G$ nên $\goc{BGE}=180\dg-2\alpha$\ok. Gọi $T$ là trung điểm $BE$; $GT$ là phân giác góc $BGE$, $GT\perp BE$, nên $GT$ trùng $GI$\ok. Vì $T$ cùng phía $A$ đối với $BC$ còn $G$ khác phía $A$, đoạn $GT$ cắt đường thẳng $BC$ tại một điểm nằm giữa $G,T$; điểm đó chính là $I$. Vậy $I$ nằm giữa $G$ và $T$\ok, tia $GI$ trùng tia $GT$ và
+\[\goc{BGI}=\goc{IGE}=\tfrac12\goc{BGE}=90\dg-\alpha .\ok \tag{3}\]
+
+\subsection*{Bước 3.4: $\triangle HED\sim\triangle IBG$}
+Theo Bổ đề 1 và Bước 3.3: $\goc{HED}=\goc{BED}=90\dg-\beta=\goc{CBG}=\goc{IBG}$\ok{} và $\goc{HDE}=\goc{ADE}=90\dg-\alpha=\goc{IGB}$\ok. Vậy $\triangle HED\sim\triangle IBG$ (g.g) với $H\leftrightarrow I$, $E\leftrightarrow B$, $D\leftrightarrow G$\ok, suy ra
+\[\frac{HD}{HE}=\frac{IG}{IB}=\frac{IG}{IC}.\ok \tag{4}\]
+
+\subsection*{Bước 3.5: $\triangle HQE\sim\triangle IGC$}
+\emph{Góc kẹp giữa.} Tứ giác $CDHE$ có $\goc{HDC}=\goc{HEC}=90\dg$ nên nội tiếp\ok, suy ra $\goc{DHE}=180\dg-\gamma$\ok. Vì $A,H,D$ thẳng hàng ($H$ nằm giữa) nên $\goc{AHE}=\gamma$\ok. $Q$ thuộc tia $HA$ ($H$ là trung điểm $DQ$)\ok, nên $\goc{QHE}=\goc{AHE}=\gamma$. Mặt khác $IG\parallel AC$ và $G,A$ khác phía $BC$ nên $\goc{GIC}=\goc{ICA}=\gamma$ (so le trong)\ok. Vậy $\goc{QHE}=\goc{GIC}$\ok.
+
+\emph{Tỉ số hai cạnh kề.} $HQ=HD$ nên theo (4): $\dfrac{HQ}{HE}=\dfrac{HD}{HE}=\dfrac{IG}{IC}$\ok.
+
+Theo trường hợp c.g.c, $\triangle HQE\sim\triangle IGC$ ($H\leftrightarrow I$, $Q\leftrightarrow G$, $E\leftrightarrow C$)\ok, suy ra
+\[\goc{HQE}=\goc{IGC}.\ok \tag{5}\]
+
+\subsection*{Bước 3.6: kết luận}
+Vì $IG\parallel AC$ và $G,A$ khác phía $BC$, tia $IG$ và tia $CA$ ngược hướng (so le trong), tức tia $IG$ cùng hướng với tia $EC$. Do đó hai đoạn song song $GI$ và $EC$ có hướng ngược nhau, nên $GIEC$ là hình thang lồi\ok, và đường chéo $GE$ nằm trong góc $\goc{IGC}$. Suy ra, theo (3),
+\[\goc{EGC}=\goc{IGC}-\goc{IGE}=\goc{IGC}-(90\dg-\alpha).\ok \tag{6}\]
+Từ (1), (2), (5) ta có
+\[\goc{EQL}=\goc{HQE}-\goc{HQL}=\goc{IGC}-(90\dg-\alpha).\]
+So với (6):
+\[\boxed{\goc{EQL}=\goc{EGC}}\ \ok \qquad\blacksquare\]
+
+\newpage
+\appendix
+\section{Các khẳng định đã được GSFacts kiểm chứng}
+\label{app:facts}
+Hình kiểm chứng được dựng từ giả thiết bằng lệnh dựng (Phụ lục B), không nhập toạ độ của điểm suy ra. Ba điểm tự do $A,B,C$ được nhích nhẹ trên 31 bản vẽ lại; một khẳng định chỉ được tính ``đúng'' khi đúng ở mọi bản vẽ. Kết quả: \textbf{165 khẳng định, tất cả ĐÚNG, trạng thái ALL\_VERIFIED} (150 khẳng định trong lần gọi chính và 15 khẳng định bổ sung cho điểm $T$ trung điểm $BE$ trong Bước 3.3(c)).
+
+Cú pháp là cú pháp gọn của GSFacts: ``\texttt{ang XYZ}'' và ``\texttt{eq \ensuremath{\angle}XYZ}'' đều chỉ góc với đỉnh ở giữa (số đo độ), \texttt{sim} là đồng dạng theo đúng thứ tự đỉnh tương ứng, \texttt{cyc} là đồng viên, \texttt{par}/\texttt{perp} là song song/vuông góc, \texttt{between}/\texttt{order} là thứ tự điểm trên đường thẳng, \texttt{sameside}/\texttt{segcross} là vị trí tương đối.
+
+\paragraph{Cấu hình cơ bản (giả thiết và hệ quả trực tiếp) (20 khẳng định).}
+{\small\raggedright \texttt{tri A B C}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BAC \textless{} 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ABC \textless{} 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ACB \textless{} 90}\texttt{;}\allowbreak\ \texttt{len AB \textless{} AC}\texttt{;}\allowbreak\ \texttt{eq DI \textgreater{} 0}\texttt{;}\allowbreak\ \texttt{foot D A \textbar{} B C}\texttt{;}\allowbreak\ \texttt{foot E B \textbar{} A C}\texttt{;}\allowbreak\ \texttt{foot F C \textbar{} A B}\texttt{;}\allowbreak\ \texttt{between B D C}\texttt{;}\allowbreak\ \texttt{between A E C}\texttt{;}\allowbreak\ \texttt{between A F B}\texttt{;}\allowbreak\ \texttt{inside H : A B C}\texttt{;}\allowbreak\ \texttt{conc A D \textbar{} B E \textbar{} C F}\texttt{;}\allowbreak\ \texttt{mid I B C}\texttt{;}\allowbreak\ \texttt{inter H : A D \textbar{} B E}\texttt{;}\allowbreak\ \texttt{cycquad C D H E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}DHE + \ensuremath{\angle}ACB = 180}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}AHE + \ensuremath{\angle}DHE = 180}\texttt{;}\allowbreak\ \texttt{ang A H E = ang A C B}\par}
+
+\paragraph{Bổ đề 1 (25 khẳng định).}
+{\small\raggedright \texttt{sim B D F \ensuremath{\sim} B A C}\texttt{;}\allowbreak\ \texttt{sim C D E \ensuremath{\sim} C A B}\texttt{;}\allowbreak\ \texttt{sim A E F \ensuremath{\sim} A B C}\texttt{;}\allowbreak\ \texttt{ang B D F = ang B A C}\texttt{;}\allowbreak\ \texttt{ang C D E = ang B A C}\texttt{;}\allowbreak\ \texttt{ang A E F = ang A B C}\texttt{;}\allowbreak\ \texttt{ang C E D = ang A B C}\texttt{;}\allowbreak\ \texttt{ang A F E = ang A C B}\texttt{;}\allowbreak\ \texttt{ang B F D = ang A C B}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ADF + \ensuremath{\angle}BDF = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ADE + \ensuremath{\angle}CDE = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BEF + \ensuremath{\angle}AEF = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BED + \ensuremath{\angle}CED = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}CFD + \ensuremath{\angle}BFD = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}CFE + \ensuremath{\angle}AFE = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ADF = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ADE = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BED = 90 - \ensuremath{\angle}ABC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BEF = 90 - \ensuremath{\angle}ABC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}CFD = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}CFE = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{bis D A : E D F}\texttt{;}\allowbreak\ \texttt{bis E B : D E F}\texttt{;}\allowbreak\ \texttt{bis F C : D F E}\texttt{;}\allowbreak\ \texttt{center H : D E F : I}\par}
+
+\paragraph{Câu 1 (15 khẳng định).}
+{\small\raggedright \texttt{on (BC) : E F}\texttt{;}\allowbreak\ \texttt{eq IE = IB}\texttt{;}\allowbreak\ \texttt{eq IF = IB}\texttt{;}\allowbreak\ \texttt{eq IE = IC}\texttt{;}\allowbreak\ \texttt{onray F B A}\texttt{;}\allowbreak\ \texttt{ang E B F = ang A B E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ABE = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EIF = 2*\ensuremath{\angle}EBF}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EIF = 180 - 2*\ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{segcross F E \textbar{} A D}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EDF = \ensuremath{\angle}ADF + \ensuremath{\angle}ADE}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EDF = 180 - 2*\ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{sameside D I \textbar{} E F}\texttt{;}\allowbreak\ \texttt{ang E D F = ang E I F}\texttt{;}\allowbreak\ \texttt{cyc D F E I}\par}
+
+\paragraph{Câu 2 (47 khẳng định).}
+{\small\raggedright \texttt{between D K F}\texttt{;}\allowbreak\ \texttt{between E H K}\texttt{;}\allowbreak\ \texttt{between B K H}\texttt{;}\allowbreak\ \texttt{between B K E}\texttt{;}\allowbreak\ \texttt{order B K H L E}\texttt{;}\allowbreak\ \texttt{order C P H F}\texttt{;}\allowbreak\ \texttt{order I P E}\texttt{;}\allowbreak\ \texttt{between I P E}\texttt{;}\allowbreak\ \texttt{between C P H}\texttt{;}\allowbreak\ \texttt{onray K E B}\texttt{;}\allowbreak\ \texttt{onray P E I}\texttt{;}\allowbreak\ \texttt{onray K F D}\texttt{;}\allowbreak\ \texttt{onray P F C}\texttt{;}\allowbreak\ \texttt{sameside P C \textbar{} B E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}KEP = \ensuremath{\angle}BEI}\texttt{;}\allowbreak\ \texttt{ang B E I = ang E B I}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EBC = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}KEP = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}KFP = \ensuremath{\angle}DFC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}KFP = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{ang K E P = ang K F P}\texttt{;}\allowbreak\ \texttt{segcross K E \textbar{} P F}\texttt{;}\allowbreak\ \texttt{cyc E F K P}\texttt{;}\allowbreak\ \texttt{cycquad K P E F}\texttt{;}\allowbreak\ \texttt{ang E K P = ang E F P}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EFP = 90 - \ensuremath{\angle}ACB}\texttt{;}\allowbreak\ \texttt{ang P K E = ang C B E}\texttt{;}\allowbreak\ \texttt{par K P \textbar{} B C}\texttt{;}\allowbreak\ \texttt{eq KD/KF = ED/EF}\texttt{;}\allowbreak\ \texttt{eq DK = DF*DE/(DE+EF)}\texttt{;}\allowbreak\ \texttt{eq HE/HK = DE/DK}\texttt{;}\allowbreak\ \texttt{eq HE/HK = (DE+EF)/DF}\texttt{;}\allowbreak\ \texttt{eq DE + EF \textgreater{} DF}\texttt{;}\allowbreak\ \texttt{len HK \textless{} HE}\texttt{;}\allowbreak\ \texttt{mid H K L}\texttt{;}\allowbreak\ \texttt{symm K L : H}\texttt{;}\allowbreak\ \texttt{inter M : H I \textbar{} K P}\texttt{;}\allowbreak\ \texttt{between K M P}\texttt{;}\allowbreak\ \texttt{eq KM/BI = HM/HI}\texttt{;}\allowbreak\ \texttt{eq MP/IC = HM/HI}\texttt{;}\allowbreak\ \texttt{mid M K P}\texttt{;}\allowbreak\ \texttt{tri K L P}\texttt{;}\allowbreak\ \texttt{tri H K P}\texttt{;}\allowbreak\ \texttt{tri L H I}\texttt{;}\allowbreak\ \texttt{par H M \textbar{} L P}\texttt{;}\allowbreak\ \texttt{par H I \textbar{} L P}\texttt{;}\allowbreak\ \texttt{col H M I}\par}
+
+\paragraph{Câu 3 (43 khẳng định).}
+{\small\raggedright \texttt{mid H D Q}\texttt{;}\allowbreak\ \texttt{symm D Q : H}\texttt{;}\allowbreak\ \texttt{onray Q H A}\texttt{;}\allowbreak\ \texttt{sim H D K \ensuremath{\sim} H Q L}\texttt{;}\allowbreak\ \texttt{ang H Q L = ang H D K}\texttt{;}\allowbreak\ \texttt{ang H D K = ang A D F}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}HDK = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}HQL = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{between H L E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}HQE = \ensuremath{\angle}HQL + \ensuremath{\angle}LQE}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EQL = \ensuremath{\angle}HQE - \ensuremath{\angle}HQL}\texttt{;}\allowbreak\ \texttt{on (G;B) : E}\texttt{;}\allowbreak\ \texttt{tan A B \textbar{} (G;B) : B}\texttt{;}\allowbreak\ \texttt{perp B G \textbar{} A B}\texttt{;}\allowbreak\ \texttt{eq GB = GE}\texttt{;}\allowbreak\ \texttt{perpbis G I \textbar{} B E}\texttt{;}\allowbreak\ \texttt{tri B G I}\texttt{;}\allowbreak\ \texttt{par G I \textbar{} A C}\texttt{;}\allowbreak\ \texttt{sameside G E \textbar{} A B}\texttt{;}\allowbreak\ \texttt{sameside G C \textbar{} A B}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ABG = 90}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ABG = \ensuremath{\angle}ABE + \ensuremath{\angle}EBG}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}EBG = \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BGE = 180 - 2*\ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{ang B G I = ang I G E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}IGE = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BGI = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}ABG = \ensuremath{\angle}ABC + \ensuremath{\angle}CBG}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}CBG = 90 - \ensuremath{\angle}ABC}\texttt{;}\allowbreak\ \texttt{ang I B G = ang C B G}\texttt{;}\allowbreak\ \texttt{sim H E D \ensuremath{\sim} I B G}\texttt{;}\allowbreak\ \texttt{ang H E D = ang I B G}\texttt{;}\allowbreak\ \texttt{ang H D E = ang I G B}\texttt{;}\allowbreak\ \texttt{eq HD/HE = IG/IB}\texttt{;}\allowbreak\ \texttt{eq HQ/HE = IG/IC}\texttt{;}\allowbreak\ \texttt{ang Q H E = ang A H E}\texttt{;}\allowbreak\ \texttt{ang G I C = ang A C B}\texttt{;}\allowbreak\ \texttt{ang Q H E = ang G I C}\texttt{;}\allowbreak\ \texttt{sim H Q E \ensuremath{\sim} I G C}\texttt{;}\allowbreak\ \texttt{ang H Q E = ang I G C}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}IGC = \ensuremath{\angle}IGE + \ensuremath{\angle}EGC}\texttt{;}\allowbreak\ \texttt{cquad G I E C}\texttt{;}\allowbreak\ \texttt{ang E Q L = ang E G C}\par}
+
+\paragraph{Bổ sung cho Bước 3.3(c) (điểm $T$ = trung điểm $BE$) (15 khẳng định).}
+{\small\raggedright \texttt{mid T B E}\texttt{;}\allowbreak\ \texttt{col T I G}\texttt{;}\allowbreak\ \texttt{order T I G}\texttt{;}\allowbreak\ \texttt{onray I G T}\texttt{;}\allowbreak\ \texttt{segcross G T \textbar{} B C}\texttt{;}\allowbreak\ \texttt{sameside T A \textbar{} B C}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BGT = 90 - \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{ang B G T = ang T G E}\texttt{;}\allowbreak\ \texttt{ang B G T = ang B G I}\texttt{;}\allowbreak\ \texttt{ang T G E = ang I G E}\texttt{;}\allowbreak\ \texttt{col G I T}\texttt{;}\allowbreak\ \texttt{perp G T \textbar{} B E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}GEB = \ensuremath{\angle}BAC}\texttt{;}\allowbreak\ \texttt{iso G : B E}\texttt{;}\allowbreak\ \texttt{eq \ensuremath{\angle}BGE + 2*\ensuremath{\angle}BAC = 180}\par}
+
+
+\paragraph{Kiểm tra bổ sung về hình dạng tam giác.} Một tập con gồm các khẳng định nhạy với cấu hình (thứ tự điểm, cùng phía, các đẳng thức cộng góc, $\goc{EQL}=\goc{EGC}$, $\tfrac{HQ}{HE}=\tfrac{IG}{IC}$, \dots) được kiểm lại trên hai tam giác nhọn có hình dạng rất khác ($\widehat{B}\approx 85^\circ$; và tam giác gần cân với $D$ sát $I$): tất cả đều ALL\_VERIFIED.
+
+\section{Lệnh dựng hình trong Geometry Studio}
+Các điểm tự do là $B,C,A$; mọi điểm còn lại được dựng từ giả thiết (đúng thứ tự đề bài):
+\begin{small}
+\begin{verbatim}
+B=(0,0)   C=(9,0)   A=(3,7)
+lbc=Line(B,C)  lca=Line(C,A)  lab1=Line(A,B)
+hA=PerpendicularLine(A,lbc)   D=Intersect(hA,lbc)
+hB=PerpendicularLine(B,lca)   E=Intersect(hB,lca)
+hC=PerpendicularLine(C,lab1)  F=Intersect(hC,lab1)
+H=Intersect(hA,hB)            I=Midpoint(B,C)
+ldf=Line(D,F)                 K=Intersect(ldf,hB)
+L=Reflect(K,H)
+lie=Line(I,E)                 P=Intersect(lie,hC)
+lhi=Line(H,I)  lkp=Line(K,P)  M=Intersect(lhi,lkp)
+lbg=PerpendicularLine(B,lab1)
+mtb=PerpendicularBisector(B,E)
+G=Intersect(lbg,mtb)          Q=Reflect(D,H)
+T=Midpoint(B,E)
+\end{verbatim}
+\end{small}
+Hai hình trong bài là mã TikZ do Geometry Studio xuất (gói \texttt{tikz}; các màu được định nghĩa ngay trong hình). Hình 2 có thêm các đối tượng trình bày: góc $EQL$, góc $EGC$, ký hiệu góc vuông tại $B$.
+
+\section{Phần máy chưa kiểm chứng được}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Chuỗi suy luận.} GSFacts chỉ kiểm chứng \emph{sự kiện về hình}; nó không chấm lập luận. Các định lý được dùng (góc nội tiếp và góc ở tâm, quỹ tích cung chứa góc, tính chất đường phân giác, định lý Thales, đường trung bình, tam giác đồng dạng) và thứ tự logic của các bước không do máy kiểm.
+  \item \textbf{Lý do cho các vị trí tương đối.} Bản thân các sự kiện (\texttt{between}, \texttt{order}, \texttt{sameside}, \texttt{segcross}, \texttt{cquad}, các đẳng thức cộng góc) đã được kiểm chứng; nhưng các lý lẽ nêu trong bài để giải thích chúng (hai cát tuyến cắt nhau trong tam giác, đường tròn tiếp xúc nằm một phía của tiếp tuyến, $GIEC$ là hình thang lồi, \dots) là lập luận thủ công.
+  \item \textbf{Phạm vi.} ALL\_VERIFIED nghĩa là đúng trên hình dựng và trên các bản vẽ lại có điểm tự do nhích nhẹ, cùng hai tam giác kiểm thêm. Đó là bằng chứng mạnh rằng tính chất là của cấu hình, không phải một chứng minh cho mọi tam giác nhọn.
+  \item \textbf{Nhận xét về giả thiết $AB<AC$.} Việc ``$AB<AC$ chỉ dùng để có $D\neq I$'' là nhận xét của người viết lời giải, không phải điều máy kiểm được.
+  \item \textbf{Biên dịch.} File này biên dịch bằng \texttt{xelatex} (đã thử). Với \texttt{pdflatex} cần có bảng mã T5 (gói \texttt{vntex}/\texttt{cm-super}).
+\end{itemize}
+
+\end{document}

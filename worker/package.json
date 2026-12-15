@@ -1,13 +1,16 @@
 {
   "name": "geometry-claude-bridge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Cloudflare Worker (miễn phí): MCP + cầu nối giữa Claude và trang Geometry Studio đang mở.",
+  "description": "Cloudflare Worker (miễn phí): MCP + cầu nối giữa Claude và trang Geometry Studio đang mở; có sổ ghi nháp kiểm chứng, kiểm bài giải sạch (gs_audit_solution), sổ nhiều bài (gs_ledger).",
   "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
-    "test": "node test/test_worker.mjs"
+    "docs": "node gen_skill_docs.mjs",
+    "docs:check": "node gen_skill_docs.mjs --check",
+    "pack-skill": "python3 pack_skill.py",
+    "test": "node gen_skill_docs.mjs --check && node test/test_audit.mjs && node test/test_journal.mjs && node test/test_worker.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { createMcp } from '../worker/src/mcp_core.js';
 import { RelayCore } from '../worker/src/relay.js';
 import { makeTools, INSTRUCTIONS, PROMPTS, RESOURCES, SERVER_INFO } from '../worker/src/tools.js';
+import { Journal, memStore } from '../worker/src/journal.js';
 import { landingHtml } from '../worker/src/landing.js';
 
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
@@ -58,7 +59,7 @@ function room(token) {
   if (r) return r;
   const sockets = new Set();
   const relay = new RelayCore({ sockets: () => [...sockets], scale: SCALE });
-  const mcp = createMcp({ serverInfo: SERVER_INFO, instructions: INSTRUCTIONS, prompts: PROMPTS, resources: RESOURCES, env: {}, tools: makeTools(), callPage: (op, args, opts) => relay.call(op, args, opts), pages: () => relay.describe() });
+  const mcp = createMcp({ serverInfo: SERVER_INFO, instructions: INSTRUCTIONS, prompts: PROMPTS, resources: RESOURCES, env: {}, tools: makeTools(), journal: new Journal(memStore()), callPage: (op, args, opts) => relay.call(op, args, opts), pages: () => relay.describe() });
   r = { sockets, relay, mcp, log: [] }; rooms.set(token, r); return r;
 }
 

@@ -4,6 +4,8 @@
 import { FACTS_SYNTAX } from './facts_syntax.js';
 
 /* ---- Ví dụ: tham số của gs_draw_figure + ghi chú. Test chạy từng cái, đòi ok=true, không lỗi lint mức "bad". ---- */
+import { SKILL_DOCS } from './skill_docs.js';
+
 export const EXAMPLES = [
   {
     id: 'right-altitude',
@@ -163,7 +165,7 @@ export const FACT_EXAMPLES = [
 
 const exampleText = ex => `### ${ex.title}\nProblem: ${ex.problem}\n${ex.why}\ngs_draw_figure arguments:\n${JSON.stringify(ex.call)}`;
 
-export const TOPICS = ['quickstart', 'commands', 'styles', 'tikz', 'engine', 'worksheet', 'examples', 'facts', 'limits'];
+export const TOPICS = ['quickstart', 'giai', 'trinh_bay', 'hang_loat', 'mau', 'khung', 'commands', 'styles', 'tikz', 'engine', 'worksheet', 'examples', 'facts', 'limits'];
 
 const QUICKSTART = `GEOMETRY STUDIO — QUICKSTART FOR CLAUDE
 You drive the teacher's real Geometry Studio page (Vietnamese plane-geometry editor, command bar like GeoGebra, exports TikZ). The teacher watches every step; each tool call is ONE undo step.
@@ -184,7 +186,7 @@ GOLDEN RULES
 
 WHAT THE REPLIES LOOK LIKE
 Every result is JSON. A failing command returns {ok:false, error, hint}: read the hint (syntax, naming). Objects are described as {name, kind, def, value, xy|number}. Kinds: P point, Mid, Inter, On (point on object), Foot, Seg, Line, Ray, Circ/Circ3/CircR, Perp, Par, PBis, ABis, Poly, Ang, Len, RefL/RefP/Rot/Dil/Tr (transforms), TP (tangent point), RV (regular-polygon vertex), Ctr (centre), Orth/Cen/Inc/Cir/ExCen (triangle centres), InCirc/ExCirc/Nine (triangle circles), CTan (common tangent), Rad (radical axis), Fam/Env (family/envelope), Fn (function), FCalc (integral/roots/extremum value), Ineq/Sys/IVert/Impl (inequality, region, region vertex, level line).
-SOLVING OR PROVING (not just drawing)? Read gs_help "facts": the fact-checker GSFacts (gs_read_figure, gs_check_facts, gs_check_solution) makes sure every statement about the figure is true.
+SOLVING OR PROVING (not just drawing)? Read gs_help(topic="giai") FIRST (how the teacher wants the solution written, one problem or a batch), then gs_help "facts": the fact-checker GSFacts (gs_read_figure, gs_check_facts) makes sure every statement about the figure is true, and gs_audit_solution checks the clean text before you hand it over.
 More: gs_help topics commands, styles, tikz, engine, worksheet, examples, facts, limits.`;
 
 const COMMANDS = `COMMANDS (type in gs_run / gs_draw_figure "commands"; one per line; lines starting # or // are ignored)
@@ -297,11 +299,11 @@ PROTOCOL FOR SOLVING OR PROVING A PROBLEM — the teacher accepts the result onl
    Why: GSFacts re-draws the figure several times with the free points nudged and keeps only what stays true. A given typed as coordinates breaks when nudged, so every claim that depends on it is reported "TRÙNG HỢP: true only in this drawing".
    Every point your solution will mention (second intersection, reflection, auxiliary circle, extra midpoint...) must exist in the figure BEFORE you talk about it: add it with gs_run first. A claim about a missing point returns THIẾU ĐIỂM.
 2. gs_read_figure. Compare with the problem: every given must appear as a true fact; if not, the construction is wrong — fix the figure, not the facts. Never use anything listed under TRÙNG HỢP.
-3. SOLVE by reasoning, synthetic first and as short and clean as you can (angle chasing, similar triangles, power of a point, cyclic quadrilaterals, symmetry, homothety...). Numbers and coordinates may CHECK a fact, never prove it.
+3. SOLVE by reasoning, synthetic first and as short and clean as you can (angle chasing, similar triangles, power of a point, cyclic quadrilaterals, symmetry, homothety...), and with the METHOD the teacher names if he names one. Numbers and coordinates may CHECK a fact, never prove it. Explore with the tool (gs_read_figure, trial claims) to find the key idea BEFORE writing: that is how the solution becomes short and beautiful. How to write it: gs_help(topic="giai").
 4. TURN EVERY ASSERTION OF YOUR SOLUTION INTO ONE CLAIM and send them ALL in ONE gs_check_facts call: each "A, B, C are collinear", "ABCD is a parallelogram", "triangle AEF ~ triangle ABC", "angle AEH = angle ACB", "AB*AC = AH*BC", "ABCD is cyclic", "H lies between A and B", "AD is the bisector"... Check the intermediate steps, not only the last one. Givens need no check; check what you DERIVE and every reading of the figure you rely on (which points are collinear, which quadrilateral is convex, order of points on a line, which angle is meant).
 5. FIX everything that is not ĐÚNG (see VERDICTS), then resend ALL claims. Loop until status = ALL_VERIFIED. When a claim is SAI, change your statement or your reasoning; do not move the figure to make it true (unless the figure violates a GIVEN of the problem).
-6. Optionally call gs_check_solution on the final text; read its "unparsed" list and check those statements yourself.
-7. WRITE THE FINAL SOLUTION. State plainly which facts were machine-checked and which steps could not be expressed in the claim syntax ("not machine-checked"). Say "facts verified", never "proof verified". A statement that cannot be made to pass must not be presented as true.
+6. Write the FINAL SOLUTION as a CLEAN text straight from your outline (gs_help topic "giai": short, \hfill $\blacksquare$ at the end of every part, no "Bước", no tick marks, no remarks about the configuration) and call gs_audit_solution on it: it checks the format, the method the teacher asked for, that THIS problem's facts were really verified after the last change, and re-reads the clean text with the same engine (so gs_check_solution is no longer needed). Fix until the verdict is ĐẠT.
+7. DELIVER. The clean solution holds NO trace of the machine: no tick marks, no "verified" remarks, no appendix, no sentences about the configuration (between / same side / convex) — the teacher's readers do not want them. What was machine-checked is recorded automatically in the DRAFT (gs_ledger action "draft"); tell the teacher in your CHAT reply, in one line, how many facts were verified and which steps could not be expressed in the claim syntax ("not machine-checked"). Say "facts verified", never "proof verified". A statement that cannot be made to pass must not be presented as true.
 8. For a worksheet: after the facts pass, make the figure beautiful with gs_draw_figure (same construction commands; the pose optimizer keeps every construction and every shown measure), and run gs_check_facts once more on the final figure.
 
 VERDICTS (per claim) — what to do
@@ -360,6 +362,11 @@ export const HELP = {
   examples: 'EXAMPLES — each is a complete, tested set of gs_draw_figure arguments (copy and adapt; names such as tam, dAH, gA are chosen to avoid naming collisions).\n\n' + EXAMPLES.map(exampleText).join('\n\n'),
   facts: FACTS,
   limits: LIMITS,
+  giai: SKILL_DOCS.giai,
+  trinh_bay: SKILL_DOCS.trinh_bay,
+  hang_loat: SKILL_DOCS.hang_loat,
+  mau: SKILL_DOCS.mau,
+  khung: SKILL_DOCS.khung,
 };
 
 export function helpText(topic) {

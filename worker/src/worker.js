@@ -10,6 +10,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { createMcp } from './mcp_core.js';
 import { RelayCore } from './relay.js';
 import { makeTools, INSTRUCTIONS, PROMPTS, RESOURCES, SERVER_INFO } from './tools.js';
+import { Journal, wrapStorage, memStore } from './journal.js';
 import { landingHtml } from './landing.js';
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/;
@@ -23,6 +24,8 @@ export class GsRelay extends DurableObject {
     this.mcp = createMcp({
       serverInfo: SERVER_INFO, instructions: INSTRUCTIONS, prompts: PROMPTS, resources: RESOURCES, env,
       tools: makeTools(),
+      // sổ tự ghi (nháp kiểm chứng, tiến độ nhiều bài) nằm trong kho của Durable Object nên sống qua lúc DO "ngủ"; không có kho (thử nghiệm) thì dùng bộ nhớ
+      journal: new Journal(ctx && ctx.storage ? wrapStorage(ctx.storage) : memStore()),
       callPage: (op, args, opts) => this.relay.call(op, args, opts),
       pages: () => this.relay.describe(),
     });

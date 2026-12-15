@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\pagestyle{empty}
+
+\newcommand{\goc}[1]{\widehat{#1}}
+
+\begin{document}
+\begin{center}\textbf{\large Bài IV --- Lời giải hình học}\end{center}
+
+\noindent\textbf{Đề bài.}
+Cho tam giác nhọn $ABC$ ($AB<AC$), các đường cao $AD,BE,CF$ đồng quy tại $H$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,topsep=2pt,itemsep=2pt]
+  \item Gọi $I$ là trung điểm của $BC$. Chứng minh bốn điểm $D,F,E,I$ cùng thuộc một đường tròn.
+  \item Đường thẳng $DF$ cắt đường thẳng $BH$ tại $K$. Gọi $L$ là điểm đối xứng với $K$ qua $H$. Gọi $P$ là giao điểm của $IE$ và $CH$. Chứng minh $LP\parallel HI$.
+  \item Đường thẳng qua $B$ vuông góc với $AB$ cắt đường trung trực của đoạn $BE$ tại $G$. Gọi $Q$ là điểm đối xứng với $D$ qua $H$. Chứng minh $\goc{EQL}=\goc{EGC}$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.9115cm, y=0.9115cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (9,0);
+  \coordinate (A) at (3,7);
+  \coordinate (D) at (3,0);
+  \coordinate (E) at (5.1882,4.4471);
+  \coordinate (F) at (1.3966,3.2586);
+  \coordinate (H) at (3,2.5714);
+  \coordinate (I) at (4.5,0);
+  \coordinate (K) at (2.11,1.8086);
+  \coordinate (L) at (3.89,3.3342);
+  \coordinate (P) at (4.7799,1.8086);
+  \coordinate (M) at (3.445,1.8086);
+  \begin{scope}
+    \clip (-1.26,-1.3748) rectangle (10.26,8.26);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (B) -- (E);
+    \draw[gs-de] (C) -- (F);
+    \draw[gs-them] (D) -- (F);
+    \draw[gs-them] (I) -- (E);
+    \draw[gs-them] (K) -- (P);
+    \draw[gs-kq] (L) -- (P);
+    \draw[gs-them] (H) -- (I);
+    \draw[gs-them] (3.75,2.3929) circle (2.5076);
+  \end{scope}
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt) node[below left, font=\small, inner sep=1.5pt, text=gsInk] {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt) node[below right, font=\small, inner sep=1.5pt, text=gsInk] {$C$};
+  \draw[color=gsInk, fill=white] (A) circle (1.292pt) node[above, font=\small, inner sep=1.5pt, text=gsInk] {$A$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt) node[below, font=\small, inner sep=1.5pt, text=gsInk] {$D$};
+  \draw[color=gsInk, fill=white] (E) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$E$};
+  \draw[color=gsInk, fill=white] (F) circle (1.292pt) node[left, font=\small, inner sep=1.5pt, text=gsInk] {$F$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt) node[above left, font=\small, inner sep=1.5pt, text=gsInk] {$H$};
+  \draw[color=gsInk, fill=white] (I) circle (1.292pt) node[below, font=\small, inner sep=1.5pt, text=gsInk] {$I$};
+  \draw[color=gsInk, fill=white] (K) circle (1.292pt) node[left, font=\small, inner sep=1.5pt, text=gsInk] {$K$};
+  \draw[color=gsInk, fill=white] (L) circle (1.292pt) node[above left, font=\small, inner sep=1.5pt, text=gsInk] {$L$};
+  \draw[color=gsInk, fill=white] (P) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$P$};
+  \draw[color=gsInk, fill=white] (M) circle (1.292pt) node[above right, font=\small, inner sep=1.5pt, text=gsInk] {$M$};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Lời giải.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,topsep=2pt,itemsep=4pt]
+  \item Vì $\goc{BFC}=\goc{BEC}=90^\circ$ nên $E,F$ nằm trên đường tròn đường kính $BC$, tâm $I$, do đó $IE=IF=IB=IC$. Vì $\goc{AFC}=\goc{ADC}=90^\circ$ nên tứ giác $AFDC$ nội tiếp, suy ra $\goc{BDF}=\goc{BAC}$, do đó $\goc{ADF}=90^\circ-\goc{BAC}$. Tương tự, tứ giác $ABDE$ nội tiếp nên $\goc{CDE}=\goc{CAB}$, do đó $\goc{ADE}=90^\circ-\goc{BAC}$.
+
+  Ta có $\goc{EDF}=\goc{ADF}+\goc{ADE}=180^\circ-2\goc{BAC}$. Tam giác $ABE$ vuông tại $E$ nên $\goc{EBF}=\goc{ABE}=90^\circ-\goc{BAC}$, do đó $\goc{EIF}=2\goc{EBF}=180^\circ-2\goc{BAC}$. Vậy $\goc{EDF}=\goc{EIF}$, suy ra $D,F,E,I$ cùng thuộc một đường tròn.\hfill $\blacksquare$
+
+  \item Gọi $M$ là giao điểm của $HI$ và $KP$.
+
+  Ta có $\goc{KEP}=\goc{BEI}=\goc{EBI}=\goc{EBC}=90^\circ-\goc{ACB}$ (vì $IE=IB$ và tam giác $BEC$ vuông tại $E$), và $\goc{KFP}=\goc{DFC}=\goc{DAC}=90^\circ-\goc{ACB}$ (vì $AFDC$ nội tiếp và tam giác $ADC$ vuông tại $D$). Suy ra $\goc{KEP}=\goc{KFP}$ nên tứ giác $KPEF$ nội tiếp, do đó $\goc{EKP}=\goc{EFP}=\goc{EFC}=\goc{EBC}$ (vì $BCEF$ nội tiếp). Hai góc $\goc{EKP}$ và $\goc{EBC}$ đồng vị nên $KP\parallel BC$.
+
+  Vì $KP\parallel BC$ nên $\triangle HKM\sim\triangle HBI$ và $\triangle HMP\sim\triangle HIC$, suy ra
+  \[\frac{KM}{BI}=\frac{HM}{HI}=\frac{MP}{IC}.\]
+  Vì $BI=IC$ nên $KM=MP$, tức $M$ là trung điểm của $KP$.
+
+  Trong tam giác $KLP$, $H$ và $M$ lần lượt là trung điểm của $KL$ và $KP$ nên $HM\parallel LP$. Mà $M$ thuộc $HI$ nên $LP\parallel HI$. \hfill $\blacksquare$
+
+
+\begin{center}
+\begin{tikzpicture}[x=0.6997cm, y=0.6997cm, line cap=round, line join=round,
+  gs-de/.style={color=gsInk, line width=0.45pt},
+  gs-them/.style={color=gsMu, line width=0.315pt, dash pattern=on 2.5pt off 2pt},
+  gs-kq/.style={color=gsPen, line width=0.63pt},
+  gs-nhan/.style={color=gsInk, line width=0.855pt},
+  gs-khuat/.style={dash pattern=on 2.5pt off 2pt},
+  gs-f-de/.style={fill=gsInk, fill opacity=.12, draw=none},
+  gs-f-them/.style={fill=gsMu, fill opacity=.12, draw=none},
+  gs-f-kq/.style={fill=gsPen, fill opacity=.12, draw=none},
+  gs-f-nhan/.style={fill=gsInk, fill opacity=.12, draw=none}]
+  \definecolor{gsInk}{HTML}{16275E}
+  \definecolor{gsMu}{HTML}{6F7C99}
+  \definecolor{gsPen}{HTML}{C8281E}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (9,0);
+  \coordinate (A) at (3,7);
+  \coordinate (D) at (3,0);
+  \coordinate (E) at (5.1882,4.4471);
+  \coordinate (F) at (1.3966,3.2586);
+  \coordinate (H) at (3,2.5714);
+  \coordinate (I) at (4.5,0);
+  \coordinate (K) at (2.11,1.8086);
+  \coordinate (L) at (3.89,3.3342);
+  \coordinate (G) at (7.1129,-3.0484);
+  \coordinate (Q) at (3,5.1429);
+  \begin{scope}
+    \clip (-1.4068,-4.4552) rectangle (10.4068,8.4068);
+    \draw[gs-de, fill=gsInk, fill opacity=0] (A) -- (B) -- (C) -- cycle;
+    \draw[gs-de] (A) -- (D);
+    \draw[gs-de] (B) -- (E);
+    \draw[gs-them] (D) -- (F);
+    \draw[gs-de] (B) -- (G);
+    \draw[gs-kq] (G) -- (E);
+    \draw[gs-kq] (G) -- (C);
+    \draw[gs-them] (G) -- (I);
+    \draw[gs-kq] (E) -- (Q);
+    \draw[gs-kq] (Q) -- (L);
+  \end{scope}
+  \draw[color=gsInk, fill=white] (B) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (-0.2122,0.3767) {$B$};
+  \draw[color=gsInk, fill=white] (C) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (9.3312,0.3269) {$C$};
+  \draw[color=gsInk, fill=white] (A) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3278,7.3212) {$A$};
+  \draw[color=gsInk, fill=white] (D) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3343,0.3277) {$D$};
+  \draw[color=gsInk, fill=white] (E) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (5.517,4.7716) {$E$};
+  \draw[color=gsInk, fill=white] (F) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (1.7838,3.0339) {$F$};
+  \draw[color=gsInk, fill=white] (H) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.4258,2.4562) {$H$};
+  \draw[color=gsInk, fill=white] (I) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.707,0.3605) {$I$};
+  \draw[color=gsInk, fill=white] (K) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (2.5358,1.6928) {$K$};
+  \draw[color=gsInk, fill=white] (L) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (4.2052,3.0187) {$L$};
+  \draw[color=gsInk, fill=white] (G) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (7.5069,-2.9456) {$G$};
+  \draw[color=gsInk, fill=white] (Q) circle (1.292pt);
+  \node[font=\small, inner sep=0pt, text=gsInk] at (3.3513,5.4785) {$Q$};
+  \draw[color=gsPen, line width=0.4pt] (3.4005,4.329) arc[start angle=-63.7999, end angle=-17.6392, radius=0.9071];
+  \draw[color=gsPen, line width=0.4pt] (3.3273,4.4777) arc[start angle=-63.7999, end angle=-17.6392, radius=0.7413];
+  \draw[color=gsPen, line width=0.4pt] (7.6192,-2.2306) arc[start angle=58.2405, end angle=104.4012, radius=0.9618];
+  \draw[color=gsPen, line width=0.4pt] (7.5266,-2.3801) arc[start angle=58.2405, end angle=104.4012, radius=0.786];
+  \draw[color=gsInk, line width=0.4pt] (0.3678,-0.1576) -- (0.5254,0.2102) -- (0.1576,0.3678);
+\end{tikzpicture}
+\end{center}
+\item Vì $H$ là trung điểm của $DQ$ và của $KL$ nên $\triangle HDK=\triangle HQL$ (c.g.c), do đó $\goc{HQL}=\goc{HDK}=\goc{ADF}=90^\circ-\goc{BAC}$.
+
+  Vì $IB=IE$ và $GB=GE$ nên $GI$ là đường trung trực của $BE$, suy ra $GI\perp BE$. Mà $AC\perp BE$ nên $GI\parallel AC$. Tam giác $GBE$ cân tại $G$ có $\goc{EBG}=\goc{ABG}-\goc{ABE}=90^\circ-(90^\circ-\goc{BAC})=\goc{BAC}$, nên $\goc{BGE}=180^\circ-2\goc{BAC}$. Vì $GI$ là trục đối xứng của tam giác $GBE$ nên $\goc{BGI}=\goc{IGE}=90^\circ-\goc{BAC}$.
+
+  Ta có $\goc{HED}=\goc{BED}=\goc{BAD}=90^\circ-\goc{ABC}$ (vì $ABDE$ nội tiếp), và $\goc{IBG}=\goc{CBG}=\goc{ABG}-\goc{ABC}=90^\circ-\goc{ABC}$. Lại có $\goc{HDE}=\goc{ADE}=90^\circ-\goc{BAC}=\goc{IGB}$. Suy ra $\triangle HED\sim\triangle IBG$ (g.g), do đó
+  \[\frac{HD}{HE}=\frac{IG}{IB}=\frac{IG}{IC}.\]
+
+  Tứ giác $CDHE$ nội tiếp nên $\goc{AHE}=\goc{ECD}=\goc{ACB}$. Vì $Q$ thuộc tia $HA$ nên $\goc{QHE}=\goc{ACB}$. Mà $GI\parallel AC$ nên $\goc{GIC}=\goc{ICA}=\goc{ACB}$. Vậy $\goc{QHE}=\goc{GIC}$. Lại có $HQ=HD$ nên $\dfrac{HQ}{HE}=\dfrac{HD}{HE}=\dfrac{IG}{IC}$, do đó $\triangle HQE\sim\triangle IGC$ (c.g.c), suy ra $\goc{HQE}=\goc{IGC}$.
+
+  Cuối cùng,
+  \[\goc{EQL}=\goc{HQE}-\goc{HQL}=\goc{IGC}-(90^\circ-\goc{BAC}),\]
+  \[\goc{EGC}=\goc{IGC}-\goc{IGE}=\goc{IGC}-(90^\circ-\goc{BAC}).\]
+ Vậy $\widehat{EQL}=\widehat{EGC}$. \hfill $\blacksquare$
+ 
+\end{enumerate}
+
+\end{document}

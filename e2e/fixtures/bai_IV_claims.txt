@@ -1,0 +1,95 @@
+# 0. Gia thiet va cau hinh co ban
+tri A B C
+eq ∠BAC < 90
+eq ∠ABC < 90
+eq ∠ACB < 90
+eq AB < AC
+foot D A | B C
+foot E B | A C
+foot F C | A B
+inter H : A D | B E
+inter H : A D | C F
+conc A D | B E | C F
+mid I B C
+inter K : D F | B E
+symm K L : H
+inter P : I E | C H
+perp B G | A B
+perpbis I G | B E
+eq GB = GE
+symm D Q : H
+# 1. Cau 1
+cycquad B D H F
+cycquad C D H E
+ang H D F = ang H B F
+ang H D E = ang H C E
+ang H B F = ang H C E
+eq ∠HBF = 90 - ∠BAC
+eq ∠HCE = 90 - ∠BAC
+ang H D F = ang H D E
+angx ∠EDF = ∠HDF + ∠HDE
+eq ∠EDF = 2*∠EBF
+center H : D E F : I
+eq IE = IF
+eq IF = IB
+eq IB = IC
+on (I;B) : C E F
+eq ∠EIF = 2*∠EBF
+ang E D F = ang E I F
+sameside D I | E F
+cyc D F E I
+cycquad D F E I
+# 2. Cau 2
+onray K E B
+onray P E I
+onray K F D
+onray P F C
+ang K E P = ang B E I
+ang B E I = ang E B I
+ang E B I = ang H B D
+ang H B D = ang H F D
+ang H F D = ang K F P
+ang K E P = ang K F P
+cycquad E F K P
+ang E K P = ang E F P
+ang E F P = ang E F C
+cycquad B C E F
+ang E F C = ang E B C
+ang E K P = ang E B C
+par K P | B C
+mid M K P
+col H M I
+mid H K L
+par H M | L P
+par L P | H I
+# 3. Cau 3
+perp I G | B E
+par I G | A C
+angx ∠BIG = 180 - ∠ACB
+angx ∠DHE = 180 - ∠ACB
+ang B I G = ang D H E
+par B G | C F
+ang G B C = ang B C F
+ang B C F = ang D C H
+ang D C H = ang D E H
+ang G B I = ang D E H
+sim I B G ~ H E D
+eq IG/IB = HD/HE
+eq HQ = HD
+eq IG/IC = HQ/HE
+angx ∠GIC = ∠ACB
+angx ∠QHE = ∠ACB
+ang G I C = ang Q H E
+sim I G C ~ H Q E
+ang H Q E = ang I G C
+hbh D K Q L
+par Q L | D K
+ang H Q L = ang H D K
+ang H D K = ang H D F
+ang H D E = ang I G B
+bis G I : B G E
+ang I G B = ang I G E
+between H L E
+angx ∠EQL = ∠HQE - ∠HQL
+angx ∠EGC = ∠IGC - ∠IGE
+ang E Q L = ang E G C

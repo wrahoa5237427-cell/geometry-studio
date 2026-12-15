@@ -8,7 +8,7 @@
  *
  * createMcp({ serverInfo, instructions, tools, prompts, resources, callPage, pages }) trả về hàm handle(request) → Response.
  *   tools[i] = { name, title, description, inputSchema, annotations, run(args, ctx) → { content[], isError? } | giá trị JSON }
- *   ctx = { callPage(op,args,opts), pages(), env }
+ *   ctx = { callPage(op,args,opts), pages(), env, journal }   (journal: sổ tự ghi, xem journal.js; tools tự lập một sổ tạm nếu thiếu)
  */
 
 export const LEGACY_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
@@ -65,7 +65,7 @@ export function createMcp(cfg) {
   const { serverInfo, instructions = '', tools = [], prompts = [], resources = [], env = {} } = cfg;
   const toolMap = new Map(tools.map(t => [t.name, t]));
   const pubTool = t => { const o = { name: t.name, title: t.title, description: t.description, inputSchema: t.inputSchema || { type: 'object', additionalProperties: false } }; if (t.annotations) o.annotations = t.annotations; return o; };
-  const ctx = { callPage: cfg.callPage, pages: cfg.pages, env };
+  const ctx = { callPage: cfg.callPage, pages: cfg.pages, env, journal: cfg.journal || null };
 
   function capabilities() {
     const c = { tools: { listChanged: false } };
